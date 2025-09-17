@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Taj Mahal - DRISHTI Cultural Navigator</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="monument-detail.css">
+    <!-- Only include monument-detail.js in the main page -->
+    <script src="monument-detail.js"></script>
+</head>
+<body>
+    <!-- Navigation Header -->
+    <header class="detail-header">
+        <div class="container">
+            <nav class="detail-nav">
+                <a href="index.html" class="back-btn">← Back to Explorer</a>
+                <h1 class="logo">
+                    <span class="logo-icon">🕉️</span>
+                    DRISHTI
+                </h1>
+                <button class="ar-launch-btn" id="launchAR">🥽 Launch AR</button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="monument-hero">
+        <div class="hero-image-container">
+            <img src="assets/images/taj-mahal.jpg" alt="Taj Mahal" class="hero-image">
+            <div class="hero-overlay">
+                <div class="container">
+                    <div class="hero-content">
+                        <h1 class="monument-name">Taj Mahal</h1>
+                        <p class="monument-subtitle">Symbol of Eternal Love</p>
+                        <div class="monument-meta">
+                            <span class="meta-item">📍 Agra, Uttar Pradesh</span>
+                            <span class="meta-item">🏛️ Mughal Architecture</span>
+                            <span class="meta-item">🌍 UNESCO World Heritage</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AR Experience Container -->
+    <div id="arContainer" class="ar-container hidden">
+        <!-- Will be populated by DrishtiARViewer -->
+    </div>
+
+    <!-- Quick Stats -->
+    <section class="quick-stats">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">📅</div>
+                    <div class="stat-number">1632-1654</div>
+                    <div class="stat-label">Construction Period</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">👷</div>
+                    <div class="stat-number">20,000</div>
+                    <div class="stat-label">Workers Employed</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">📏</div>
+                    <div class="stat-number">115 ft</div>
+                    <div class="stat-label">Central Dome Height</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">⏱️</div>
+                    <div class="stat-number">22 Years</div>
+                    <div class="stat-label">Construction Time</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <section class="monument-content">
+        <div class="container">
+            <div class="content-grid">
+                <!-- Story Section -->
+                <div class="content-section">
+                    <h2 class="section-title">
+                        <span class="title-icon">📚</span>
+                        The Love Story
+                    </h2>
+                    <div class="story-content">
+                        <p class="story-paragraph">
+                            The Taj Mahal stands as the world's most beautiful monument to love. Emperor Shah Jahan built this magnificent mausoleum in memory of his beloved wife, Mumtaz Mahal, who died in 1631 during childbirth.
+                        </p>
+                        <p class="story-paragraph">
+                            Heartbroken by her death, Shah Jahan promised to build the most beautiful tomb ever seen. The result is this architectural masterpiece that has captivated visitors for over 350 years.
+                        </p>
+                        <div class="highlight-box">
+                            <h4>💎 Did You Know?</h4>
+                            <p>The white marble changes color throughout the day - pinkish at dawn, milky white in the evening, and golden under moonlight!</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Architecture Section -->
+                <div class="content-section">
+                    <h2 class="section-title">
+                        <span class="title-icon">🏗️</span>
+                        Architectural Marvel
+                    </h2>
+                    <div class="architecture-grid">
+                        <div class="arch-feature">
+                            <h4>🕌 Main Dome</h4>
+                            <p>The central dome rises 115 feet high, surrounded by four smaller domes. Its perfect proportions create visual harmony.</p>
+                        </div>
+                        <div class="arch-feature">
+                            <h4>🗼 Minarets</h4>
+                            <p>Four 130-feet tall minarets frame the tomb, slightly tilted outward to protect the main structure if they fall.</p>
+                        </div>
+                        <div class="arch-feature">
+                            <h4>🪨 Materials</h4>
+                            <p>Built with white marble from Rajasthan, inlaid with precious stones from across Asia in intricate floral patterns.</p>
+                        </div>
+                        <div class="arch-feature">
+                            <h4>🌸 Pietra Dura</h4>
+                            <p>Exquisite inlay work using jasper, jade, crystal, and turquoise creates stunning floral and geometric designs.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Historical Timeline -->
+                <div class="content-section">
+                    <h2 class="section-title">
+                        <span class="title-icon">⏰</span>
+                        Historical Timeline
+                    </h2>
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <div class="timeline-date">1631</div>
+                            <div class="timeline-content">
+                                <h4>The Tragedy</h4>
+                                <p>Mumtaz Mahal dies during childbirth. Shah Jahan is devastated and begins planning her eternal resting place.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-date">1632</div>
+                            <div class="timeline-content">
+                                <h4>Construction Begins</h4>
+                                <p>Work starts on the tomb. Master architect Ustad Ahmad Lahauri leads the project with 20,000 artisans.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-date">1648</div>
+                            <div class="timeline-content">
+                                <h4>Tomb Completed</h4>
+                                <p>The main tomb and mosque are finished. The entire complex will take another 6 years to complete.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-date">1654</div>
+                            <div class="timeline-content">
+                                <h4>Complex Finished</h4>
+                                <p>After 22 years, the entire Taj Mahal complex is completed, including gardens and guest house.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-date">1983</div>
+                            <div class="timeline-content">
+                                <h4>UNESCO Recognition</h4>
+                                <p>The Taj Mahal becomes a UNESCO World Heritage Site, recognized as humanity's greatest architectural achievement.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Fun Facts -->
+                <div class="content-section">
+                    <h2 class="section-title">
+                        <span class="title-icon">🎯</span>
+                        Amazing Facts
+                    </h2>
+                    <div class="facts-grid">
+                        <div class="fact-card">
+                            <div class="fact-icon">🐘</div>
+                            <h4>1,000 Elephants</h4>
+                            <p>Used to transport building materials from across India and Central Asia</p>
+                        </div>
+                        <div class="fact-card">
+                            <div class="fact-icon">🌙</div>
+                            <h4>Optical Illusion</h4>
+                            <p>The tomb appears larger when viewed from the gateway due to clever architectural proportions</p>
+                        </div>
+                        <div class="fact-card">
+                            <div class="fact-icon">💰</div>
+                            <h4>Cost Today</h4>
+                            <p>Would cost approximately $1 billion USD in today's money to build</p>
+                        </div>
+                        <div class="fact-card">
+                            <div class="fact-icon">🔢</div>
+                            <h4>Perfect Symmetry</h4>
+                            <p>Every element is perfectly symmetrical, representing divine perfection in Mughal philosophy</p>
+                        </div>
+                        <div class="fact-card">
+                            <div class="fact-icon">🌍</div>
+                            <h4>Global Wonder</h4>
+                            <p>Attracts 6-8 million visitors annually from around the world</p>
+                        </div>
+                        <div class="fact-card">
+                            <div class="fact-icon">🎨</div>
+                            <h4>Calligraphy</h4>
+                            <p>Quranic verses are inscribed in beautiful Thuluth script, appearing uniform despite varying heights</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AR Experience Section -->
+    <section class="ar-experience-section">
+        <div class="container">
+            <div class="ar-promo">
+                <div class="ar-promo-content">
+                    <h2>🥽 Experience Taj Mahal in AR</h2>
+                    <p>Step into history with our immersive AR experience</p>
+                    <div class="ar-features">
+                        <span class="ar-feature">🔄 360° Exploration</span>
+                        <span class="ar-feature">⏳ Time Travel Views</span>
+                        <span class="ar-feature">🔍 Interactive Hotspots</span>
+                        <span class="ar-feature">📱 Place in Your Space</span>
+                    </div>
+                    <button class="cta-ar-btn" id="ctaARBtn">Launch AR Experience</button>
+                </div>
+                <div class="ar-promo-visual">
+                    <div class="ar-phone-mockup">
+                        <div class="ar-screen">
+                            <div class="ar-taj-model">🏛️</div>
+                            <div class="ar-ui-elements">
+                                <div class="ar-hotspot" style="top: 30%; left: 20%;">ℹ️</div>
+                                <div class="ar-hotspot" style="top: 40%; right: 25%;">📍</div>
+                                <div class="ar-hotspot" style="bottom: 35%; left: 30%;">🔍</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Related Monuments -->
+    <section class="related-monuments">
+        <div class="container">
+            <h2 class="section-title">Explore More Monuments</h2>
+            <div class="related-grid">
+                <a href="red-fort.html" class="related-card">
+                    <img src="assets/images/red-fort.jpeg" alt="Red Fort">
+                    <div class="related-content">
+                        <h4>Red Fort</h4>
+                        <p>Another Mughal masterpiece in Delhi</p>
+                    </div>
+                </a>
+                <a href="qutub-minar.html" class="related-card">
+                    <img src="assets/images/qutab-minar.jpg" alt="Qutub Minar">
+                    <div class="related-content">
+                        <h4>Qutub Minar</h4>
+                        <p>World's tallest brick minaret</p>
+                    </div>
+                </a>
+                <a href="hampi.html" class="related-card">
+                    <img src="assets/images/Hampi.jpg" alt="Hampi">
+                    <div class="related-content">
+                        <h4>Hampi Ruins</h4>
+                        <p>Ancient Vijayanagara capital</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Scripts -->
+     <script src="ar-viewer.js"></script>
+    <script src="ar-ui.js"></script>
+    <script src="ar-viewer.js"></script>
+    <script src="monument-detail.js"></script>
+    <script>
+        // Initialize AR Viewer
+        const arViewer = new DrishtiARViewer();
+        
+        // Connect AR launch buttons
+        document.getElementById('launchAR').addEventListener('click', () => {
+            arViewer.launchAR('taj-mahal');
+        });
+        
+        document.getElementById('ctaARBtn').addEventListener('click', () => {
+            arViewer.launchAR('taj-mahal');
+        });
+    </script>
+</body>
+</html>

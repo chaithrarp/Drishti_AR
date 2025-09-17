@@ -1,0 +1,684 @@
+/* DRISHTI - AR Cultural Navigator */
+/* Professional Design System */
+
+:root {
+  /* Professional Color Palette */
+  --primary-gold: #d4af37;
+  --primary-deep: #8b7355;
+  --secondary-saffron: #ff6b35;
+  --accent-teal: #2a9d8f;
+  --neutral-dark: #1a1a1a;
+  --neutral-medium: #4a4a4a;
+  --neutral-light: #f8f9fa;
+  --white: #ffffff;
+  
+  /* Cultural Colors */
+  --heritage-terracotta: #c65d07;
+  --heritage-indigo: #4b0082;
+  --heritage-emerald: #50c878;
+  
+  /* Typography */
+  --font-primary: 'Inter', 'Segoe UI', system-ui, sans-serif;
+  --font-display: 'Playfair Display', Georgia, serif;
+  
+  /* Shadows & Effects */
+  --shadow-soft: 0 2px 20px rgba(0,0,0,0.08);
+  --shadow-medium: 0 8px 32px rgba(0,0,0,0.12);
+  --shadow-strong: 0 16px 48px rgba(0,0,0,0.16);
+  
+  /* Spacing */
+  --space-xs: 0.5rem;
+  --space-sm: 1rem;
+  --space-md: 1.5rem;
+  --space-lg: 2rem;
+  --space-xl: 3rem;
+  --space-2xl: 4rem;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-primary);
+  line-height: 1.6;
+
+.monument-card {
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.monument-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-medium);
+}
+
+.ar-preview-btn {
+  cursor: pointer;
+}
+  color: var(--neutral-dark);
+  background: linear-gradient(135deg, #faf9f7 0%, #f1f0ec 100%);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 var(--space-md);
+}
+
+/* Header - Clean & Professional */
+.header {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: var(--shadow-soft);
+}
+
+.logo {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: var(--space-xs);
+  color: var(--primary-gold);
+  letter-spacing: 2px;
+}
+
+.logo-icon {
+  font-size: 2.2rem;
+  margin-right: 12px;
+  color: var(--heritage-terracotta);
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1));
+}
+
+.tagline {
+  text-align: center;
+  font-size: 0.95rem;
+  color: var(--neutral-medium);
+  font-weight: 400;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+/* Hero Section - Sophisticated */
+.hero {
+  background: linear-gradient(135deg, var(--neutral-dark) 0%, var(--primary-deep) 100%);
+  color: var(--white);
+  padding: var(--space-2xl) 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(212,175,55,0.05)" stroke-width="0.5"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+  opacity: 0.3;
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 400;
+  margin-bottom: var(--space-md);
+  text-align: center;
+  position: relative;
+  z-index: 2;
+}
+
+.hero-subtitle {
+  font-size: 1.2rem;
+  margin-bottom: var(--space-lg);
+  opacity: 0.9;
+  text-align: center;
+  font-weight: 300;
+  position: relative;
+  z-index: 2;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Monuments Section */
+.monuments-section {
+  padding: var(--space-2xl) 0;
+  background: var(--white);
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 400;
+  text-align: center;
+  margin-bottom: var(--space-2xl);
+  color: var(--neutral-dark);
+  position: relative;
+}
+
+.section-title::after {
+  content: '';
+  position: absolute;
+  bottom: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 3px;
+  background: linear-gradient(90deg, var(--primary-gold), var(--heritage-terracotta));
+  border-radius: 2px;
+}
+
+.monuments-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: var(--space-xl);
+  margin-bottom: var(--space-2xl);
+}
+
+/* Professional Monument Cards */
+.monument-card {
+  background: var(--white);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: var(--shadow-medium);
+  transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  cursor: pointer;
+  position: relative;
+  border: 1px solid rgba(0,0,0,0.05);
+}
+
+.monument-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--primary-gold), var(--heritage-terracotta));
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.monument-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.placeholder-image {
+  height: 250px;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--neutral-light), #f0f0f0);
+}
+
+.monument-card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-strong);
+}
+
+.monument-card:hover::before {
+  opacity: 1;
+}
+
+.card-image {
+  position: relative;
+  height: 240px;
+  overflow: hidden;
+}
+
+.placeholder-image {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3rem;
+  position: relative;
+  transition: all 0.4s ease;
+}
+
+/* Sophisticated Monument-specific Gradients */
+.taj-image { 
+  background: linear-gradient(135deg, #f7f3e9 0%, #e8ddd4 50%, #d4c4a8 100%);
+  color: var(--heritage-terracotta);
+}
+.fort-image { 
+  background: linear-gradient(135deg, #8b0000 0%, #a0522d 50%, #cd853f 100%);
+  color: var(--white);
+}
+.temple-image { 
+  background: linear-gradient(135deg, #2f4f4f 0%, #708090 50%, #b0c4de 100%);
+  color: var(--primary-gold);
+}
+.minar-image { 
+  background: linear-gradient(135deg, #8b4513 0%, #daa520 50%, #f4a460 100%);
+  color: var(--white);
+}
+.hampi-image { 
+  background: linear-gradient(135deg, #696969 0%, #bc8f8f 50%, #f5deb3 100%);
+  color: var(--heritage-indigo);
+}
+
+.monument-icon {
+  filter: drop-shadow(0 4px 8px rgba(0,0,0,0.2));
+}
+
+.card-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, rgba(26,26,26,0.8) 0%, rgba(75,115,85,0.8) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.monument-card:hover .card-overlay {
+  opacity: 1;
+}
+
+.ar-preview-btn {
+  background: linear-gradient(135deg, var(--primary-gold), var(--heritage-terracotta));
+  color: var(--white);
+  border: none;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: var(--shadow-medium);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.ar-preview-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-strong);
+}
+
+.card-content {
+  padding: var(--space-lg);
+}
+
+.monument-title {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--neutral-dark);
+  margin-bottom: var(--space-xs);
+}
+
+.monument-location {
+  color: var(--primary-gold);
+  font-weight: 600;
+  font-size: 0.9rem;
+  margin-bottom: var(--space-sm);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.monument-description {
+  color: var(--neutral-medium);
+  margin-bottom: var(--space-md);
+  line-height: 1.6;
+  font-size: 0.95rem;
+}
+
+.card-badges {
+  display: flex;
+  gap: var(--space-xs);
+  flex-wrap: wrap;
+}
+
+.badge {
+  background: linear-gradient(135deg, var(--accent-teal), var(--heritage-emerald));
+  color: var(--white);
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+/* AI Assistant Section */
+.ai-assistant {
+  padding: var(--space-2xl) 0;
+  background: linear-gradient(135deg, var(--neutral-light) 0%, rgba(248,249,250,0.8) 100%);
+}
+
+.assistant-preview {
+  display: flex;
+  align-items: center;
+  gap: var(--space-lg);
+  background: var(--white);
+  padding: var(--space-xl);
+  border-radius: 20px;
+  box-shadow: var(--shadow-medium);
+  max-width: 700px;
+  margin: 0 auto;
+  border: 1px solid rgba(212, 175, 55, 0.1);
+}
+
+.assistant-avatar {
+  font-size: 3rem;
+  background: linear-gradient(135deg, var(--primary-gold), var(--heritage-terracotta));
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-medium);
+}
+
+.assistant-content h4 {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  color: var(--neutral-dark);
+  margin-bottom: var(--space-xs);
+}
+
+.assistant-content p {
+  color: var(--neutral-medium);
+  margin-bottom: var(--space-md);
+  line-height: 1.6;
+}
+
+.chat-btn {
+  background: linear-gradient(135deg, var(--neutral-dark), var(--primary-deep));
+  color: var(--white);
+  border: none;
+  padding: 12px 28px;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: var(--shadow-medium);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.chat-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-strong);
+}
+
+/* Professional Modal Designs */
+.chat-modal, .ar-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(26, 26, 26, 0.8);
+  backdrop-filter: blur(8px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: var(--space-md);
+}
+
+.chat-container, .ar-container {
+  background: var(--white);
+  border-radius: 16px;
+  width: 100%;
+  max-width: 500px;
+  max-height: 80vh;
+  overflow: hidden;
+  box-shadow: var(--shadow-strong);
+  animation: modalSlideIn 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.chat-header, .ar-header {
+  background: linear-gradient(135deg, var(--neutral-dark), var(--primary-deep));
+  color: var(--white);
+  padding: var(--space-md);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.chat-header h4, .ar-header h4 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+
+.close-chat, .close-ar {
+  background: rgba(255, 255, 255, 0.1);
+  border: none;
+  color: var(--white);
+  font-size: 1.5rem;
+  cursor: pointer;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+.close-chat:hover, .close-ar:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: scale(1.1);
+}
+
+.chat-messages {
+  height: 350px;
+  overflow-y: auto;
+  padding: var(--space-md);
+  background: var(--neutral-light);
+}
+
+.message {
+  margin-bottom: var(--space-md);
+  padding: var(--space-sm) var(--space-md);
+  border-radius: 12px;
+  max-width: 85%;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.ai-message {
+  background: linear-gradient(135deg, var(--neutral-dark), var(--primary-deep));
+  color: var(--white);
+  align-self: flex-start;
+  border-bottom-left-radius: 4px;
+}
+
+.user-message {
+  background: linear-gradient(135deg, var(--primary-gold), var(--heritage-terracotta));
+  color: var(--white);
+  align-self: flex-end;
+  margin-left: auto;
+  border-bottom-right-radius: 4px;
+}
+
+.chat-input {
+  display: flex;
+  padding: var(--space-md);
+  background: var(--white);
+  border-top: 1px solid rgba(0,0,0,0.05);
+  gap: var(--space-sm);
+}
+
+.chat-input input {
+  flex: 1;
+  padding: 12px var(--space-md);
+  border: 2px solid rgba(212, 175, 55, 0.2);
+  border-radius: 8px;
+  outline: none;
+  font-size: 0.95rem;
+  transition: border-color 0.3s ease;
+}
+
+.chat-input input:focus {
+  border-color: var(--primary-gold);
+}
+
+.chat-input button {
+  background: linear-gradient(135deg, var(--primary-gold), var(--heritage-terracotta));
+  color: var(--white);
+  border: none;
+  padding: 12px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-size: 0.85rem;
+}
+
+.chat-input button:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-medium);
+}
+
+/* AR Modal Specific */
+.ar-viewer {
+  padding: var(--space-xl);
+  text-align: center;
+  background: var(--neutral-light);
+}
+
+.ar-placeholder {
+  background: var(--white);
+  padding: var(--space-xl);
+  border-radius: 12px;
+  margin-bottom: var(--space-md);
+  border: 2px dashed rgba(212, 175, 55, 0.3);
+}
+
+.ar-icon {
+  font-size: 3rem;
+  margin-bottom: var(--space-md);
+  color: var(--primary-gold);
+}
+
+.ar-placeholder p {
+  color: var(--neutral-medium);
+  margin-bottom: var(--space-sm);
+}
+
+.ar-placeholder strong {
+  color: var(--neutral-dark);
+}
+
+.ar-placeholder ul {
+  color: var(--neutral-medium);
+  font-size: 0.9rem;
+}
+
+.ar-controls {
+  display: flex;
+  gap: var(--space-sm);
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.ar-btn {
+  background: linear-gradient(135deg, var(--accent-teal), var(--heritage-emerald));
+  color: var(--white);
+  border: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.ar-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-medium);
+}
+
+/* Animations */
+@keyframes modalSlideIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9) translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* Scrollbar Styling */
+.chat-messages::-webkit-scrollbar {
+  width: 6px;
+}
+
+.chat-messages::-webkit-scrollbar-track {
+  background: rgba(0,0,0,0.1);
+  border-radius: 3px;
+}
+
+.chat-messages::-webkit-scrollbar-thumb {
+  background: var(--primary-gold);
+  border-radius: 3px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  :root {
+    --space-xl: 2rem;
+    --space-2xl: 2.5rem;
+  }
+  
+  .hero-title {
+    font-size: 2.5rem;
+  }
+  
+  .section-title {
+    font-size: 2rem;
+  }
+  
+  .monuments-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-lg);
+  }
+  
+  .assistant-preview {
+    flex-direction: column;
+    text-align: center;
+    padding: var(--space-lg);
+  }
+  
+  .ar-controls {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .chat-container, .ar-container {
+    margin: var(--space-sm);
+    max-height: calc(100vh - 2rem);
+  }
+}

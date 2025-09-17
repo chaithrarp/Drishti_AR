@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DRISHTI - AR Cultural Navigator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <h1 class="logo">
+                <span class="logo-icon">🕉️</span>
+                DRISHTI
+            </h1>
+            <p class="tagline">Discover India's Heritage Through AR & AI</p>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h2 class="hero-title">Journey Through Time</h2>
+            <p class="hero-subtitle">Experience India's magnificent monuments in immersive 3D and AR</p>
+            <div class="hero-pattern"></div>
+        </div>
+    </section>
+
+    <!-- Monuments Grid -->
+    <section class="monuments-section">
+        <div class="container">
+            <h3 class="section-title">Explore Monuments</h3>
+            
+            <div class="monuments-grid">
+                <!-- Taj Mahal Card -->
+                <div class="monument-card" data-id="taj-mahal">
+                    <div class="card-image">
+                        <div class="placeholder-image taj-image">
+                            <img src="assets/images/taj-mahal.jpg" alt="Taj Mahal" class="monument-img">
+                        </div>
+                        <div class="card-overlay">
+                            <button class="ar-preview-btn">👁️ Preview AR</button>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <h4 class="monument-title">Taj Mahal</h4>
+                        <p class="monument-location">Agra, Uttar Pradesh</p>
+                        <p class="monument-description">Symbol of eternal love, built by Shah Jahan</p>
+                        <div class="card-badges">
+                            <span class="badge">UNESCO Site</span>
+                            <span class="badge">Mughal Era</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Red Fort Card -->
+                <div class="monument-card" data-id="red-fort">
+                    <div class="card-image">
+                        <div class="placeholder-image fort-image">
+                            <img src="assets/images/red-fort.jpeg" alt="Red Fort" class="monument-img">
+                        </div>
+                        <div class="card-overlay">
+                            <button class="ar-preview-btn">👁️ Preview AR</button>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <h4 class="monument-title">Red Fort</h4>
+                        <p class="monument-location">Delhi</p>
+                        <p class="monument-description">Majestic fortress of the Mughal emperors</p>
+                        <div class="card-badges">
+                            <span class="badge">UNESCO Site</span>
+                            <span class="badge">Historic</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Konark Temple Card -->
+                <div class="monument-card" data-id="konark">
+                    <div class="card-image">
+                        <div class="placeholder-image temple-image">
+                            <img src="assets/images/konark.jpg" alt="Konark Sun Temple" class="monument-img">
+                        </div>
+                        <div class="card-overlay">
+                            <button class="ar-preview-btn">👁️ Preview AR</button>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <h4 class="monument-title">Konark Sun Temple</h4>
+                        <p class="monument-location">Odisha</p>
+                        <p class="monument-description">Ancient temple dedicated to the Sun God</p>
+                        <div class="card-badges">
+                            <span class="badge">UNESCO Site</span>
+                            <span class="badge">13th Century</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Qutub Minar Card -->
+                <div class="monument-card" data-id="qutub">
+                    <div class="card-image">
+                        <div class="placeholder-image minar-image">
+                            <img src="assets/images/qutab-minar.jpg" alt="Qutub Minar" class="monument-img">
+                        </div>
+                        <div class="card-overlay">
+                            <button class="ar-preview-btn">👁️ Preview AR</button>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <h4 class="monument-title">Qutub Minar</h4>
+                        <p class="monument-location">Delhi</p>
+                        <p class="monument-description">Tallest brick minaret in the world</p>
+                        <div class="card-badges">
+                            <span class="badge">UNESCO Site</span>
+                            <span class="badge">Medieval</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hampi Card -->
+                <div class="monument-card" data-id="hampi">
+                    <div class="card-image">
+                        <div class="placeholder-image hampi-image">
+                            <img src="assets/images/Hampi.jpg" alt="Hampi Ruins" class="monument-img">
+                        </div>
+                        <div class="card-overlay">
+                            <button class="ar-preview-btn">👁️ Preview AR</button>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <h4 class="monument-title">Hampi Ruins</h4>
+                        <p class="monument-location">Karnataka</p>
+                        <p class="monument-description">Ancient capital of the Vijayanagara Empire</p>
+                        <div class="card-badges">
+                            <span class="badge">UNESCO Site</span>
+                            <span class="badge">Vijayanagara</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Assistant Preview -->
+    <section class="ai-assistant">
+        <div class="container">
+            <div class="assistant-preview">
+                <div class="assistant-avatar">🧙‍♂️</div>
+                <div class="assistant-content">
+                    <h4>Meet Sahapathi</h4>
+                    <p>Your AI cultural guide ready to answer questions about India's heritage</p>
+                    <button class="chat-btn" id="chatBtn">Start Conversation</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Chat Modal (Hidden initially) -->
+    <div class="chat-modal" id="chatModal">
+        <div class="chat-container">
+            <div class="chat-header">
+                <h4>🧙‍♂️ Sahapathi - Your Cultural Guide</h4>
+                <button class="close-chat" id="closeChat">×</button>
+            </div>
+            <div class="chat-messages" id="chatMessages">
+                <div class="message ai-message">
+                    <p>Namaste! I'm Sahapathi, your AI guide to India's cultural heritage. Ask me anything about our monuments!</p>
+                </div>
+            </div>
+            <div class="chat-input">
+                <input type="text" id="chatInput" placeholder="Ask about any monument...">
+                <button id="sendMessage">Send</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- AR Viewer Modal (Hidden initially) -->
+    <div class="ar-modal" id="arModal">
+        <div class="ar-container">
+            <div class="ar-header">
+                <h4 id="arTitle">Monument AR View</h4>
+                <button class="close-ar" id="closeAR">×</button>
+            </div>
+            <div class="ar-viewer">
+                <div class="ar-placeholder">
+                    <div class="ar-icon">📱</div>
+                    <p>3D AR View Coming Soon!</p>
+                    <p>This will show an interactive 3D model of the monument</p>
+                    <div class="ar-controls">
+                        <button class="ar-btn">🔄 Rotate</button>
+                        <button class="ar-btn">🔍 Zoom</button>
+                        <button class="ar-btn">💡 Lighting</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

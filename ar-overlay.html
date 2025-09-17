@@ -1,0 +1,1156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DRISHTI AR Overlay</title>
+    <!-- Three.js and Model Viewer dependencies -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.0.0/model-viewer.min.js"></script>
+    
+    <!-- DRISHTI AR Components -->
+    <script src="ar-viewer.js"></script>
+    <script src="model-loader.js"></script>
+    <script src="ar-ui.js"></script>
+    <link rel="stylesheet" href="ar-controls.css">
+    <style>
+        /* Basic reset */
+        body {
+            margin: 0;
+            background: #000;
+            font-family: Arial, sans-serif;
+        }
+
+        /* Container for model-viewer */
+        #ar-container {
+            width: 100vw;
+            height: 100vh;
+            position: relative;
+        }
+
+        /* Controls container */
+        #controls {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+            padding: 10px;
+            background: rgba(0, 0, 0, 0.7);
+            border-radius: 10px;
+            z-index: 1000;
+        }
+
+        /* Button style */
+        .control-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: white;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .control-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        #ar-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background-color: #000;
+        }
+
+        /* Hide ALL model-viewer controls and UI */
+        model-viewer::part(default-ar-button),
+        model-viewer::part(default-progress-bar),
+        model-viewer::part(default-controls),
+        model-viewer::part(control-button),
+        model-viewer::part(default-progress-mask),
+        model-viewer::part(progress-bar),
+        model-viewer::part(controls),
+        model-viewer::part(interaction-prompt),
+        model-viewer::part(user-prompt),
+        model-viewer::part(pan-target),
+        model-viewer::part(ar-button),
+        model-viewer::part(pan-controls),
+        model-viewer::part(zoom-controls),
+        model-viewer::part(orbit-controls) {
+            display: none !important;
+            visibility: hidden !important;
+            opacity: 0 !important;
+            pointer-events: none !important;
+        }
+
+        model-viewer {
+            width: 100%;
+            height: 100vh;
+            background-color: #000;
+            --poster-color: transparent;
+            --progress-mask: transparent;
+            --progress-bar-color: transparent;
+            --progress-bar-height: 0;
+        }
+
+        /* Header */
+        .ar-header {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 70px;
+            background: rgba(0,0,0,0.8);
+            backdrop-filter: blur(10px);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 20px;
+            z-index: 1000;
+        }
+
+        .ar-title-container {
+            text-align: center;
+            color: white;
+        }
+
+        .ar-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin: 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .ar-subtitle {
+            font-size: 0.9rem;
+            opacity: 0.8;
+            margin-top: 2px;
+        }
+
+        /* Buttons */
+        .ar-btn {
+            background: rgba(255,255,255,0.2);
+            border: 1px solid rgba(255,255,255,0.3);
+            color: white;
+            border-radius: 50px;
+            padding: 12px 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            font-size: 1.1rem;
+            min-width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .ar-btn:hover {
+            background: rgba(255,255,255,0.3);
+            transform: scale(1.05);
+            border-color: rgba(255,255,255,0.5);
+        }
+
+        .ar-btn:active {
+            transform: scale(0.95);
+        }
+
+        .ar-icon {
+            font-size: 1.2rem;
+        }
+
+        /* Controls Panel */
+        .ar-controls-panel {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0,0,0,0.8);
+            backdrop-filter: blur(15px);
+            border-radius: 25px;
+            border: 1px solid rgba(255,255,255,0.2);
+            padding: 15px 20px;
+            display: flex;
+            gap: 15px;
+        }
+
+        .control-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+            padding: 10px 15px;
+            min-width: auto;
+            height: auto;
+            border-radius: 15px;
+        }
+
+        .btn-label {
+            font-size: 0.7rem;
+            opacity: 0.8;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Progress Indicator */
+        .ar-progress-indicator {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            color: white;
+        }
+
+        .progress-circle {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 15px;
+            position: relative;
+        }
+
+        .progress-fill {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border: 3px solid rgba(255,255,255,0.2);
+            border-top-color: #14b8a6;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 768px) {
+            .ar-header {
+                height: 60px;
+                padding: 0 15px;
+            }
+            
+            .ar-title {
+                font-size: 1.2rem;
+            }
+            
+            .ar-subtitle {
+                font-size: 0.8rem;
+            }
+            
+            .ar-controls-panel {
+                bottom: 20px;
+            }
+            
+            .control-btn {
+                padding: 8px 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="ar-interface">
+        <div class="ar-header">
+            <div class="ar-title-container">
+                <h1 class="ar-title">MONUMENT</h1>
+                <p class="ar-subtitle">Interactive 3D Experience</p>
+            </div>
+            <button class="ar-btn" onclick="window.close()">⛶</button>
+        </div>
+
+        <div class="ar-controls-panel">
+            <button class="ar-btn control-btn">
+                <span class="ar-icon">🔄</span>
+                <span class="btn-label">Reset</span>
+            </button>
+            <button class="ar-btn control-btn">
+                <span class="ar-icon">📍</span>
+                <span class="btn-label">AR Mode</span>
+            </button>
+            <button class="ar-btn control-btn">
+                <span class="ar-icon">🔍</span>
+                <span class="btn-label">Zoom</span>
+            </button>
+        </div>
+    </div>
+    
+    <div id="ar-container">
+        <model-viewer
+            id="monument-model"
+            camera-controls
+            ar
+            ar-modes="webxr scene-viewer quick-look"
+            ar-scale="auto"
+            auto-rotate
+            shadow-intensity="1"
+            environment-image="neutral">
+        </model-viewer>
+    </div>
+
+    <div class="ar-progress-indicator" id="loadingIndicator">
+        <div class="progress-circle">
+            <div class="progress-fill"></div>
+        </div>
+        <p class="progress-text">Loading 3D Model...</p>
+    </div>
+
+    <script>
+        // Get the monument ID from URL parameters
+        const urlParams = new URLSearchParams(window.location.search);
+        const monumentId = urlParams.get('monument');
+        
+        // Initialize the model viewer when the page loads
+        document.addEventListener('DOMContentLoaded', async () => {
+            const modelViewer = document.querySelector('#monument-model');
+            const loadingIndicator = document.getElementById('loadingIndicator');
+            
+            if (!modelViewer || !monumentId) return;
+
+            // Set the model path based on the monument ID
+            const modelPath = `assets/models/${monumentId}/present/model.gltf`;
+            modelViewer.src = modelPath;
+            
+            // Handle model loading states
+            modelViewer.addEventListener('load', () => {
+                loadingIndicator.style.display = 'none';
+            });
+
+            modelViewer.addEventListener('error', () => {
+                loadingIndicator.innerHTML = '<p class="progress-text">Error loading model</p>';
+            });
+            
+            // Add comprehensive event listeners for debugging
+            modelViewer.addEventListener('ar-status', (event) => {
+                console.log('AR Status:', event.detail.status);
+                if (event.detail.status === 'failed') {
+                    console.error('AR mode failed to start');
+                }
+            });
+
+            modelViewer.addEventListener('load', (event) => {
+                console.log('Model loaded successfully');
+                loadingIndicator.style.display = 'none';
+            });
+
+            modelViewer.addEventListener('error', (event) => {
+                console.error('Error loading model:', event.detail);
+                loadingIndicator.innerHTML = `
+                    <div class="progress-text">
+                        Error loading model:<br>
+                        ${event.detail.type}<br>
+                        Please check if the model file exists
+                    </div>
+                `;
+            });
+
+            // Initialize controls
+            document.querySelector('.ar-controls-panel').addEventListener('click', (e) => {
+                const btn = e.target.closest('.control-btn');
+                if (!btn) return;
+
+                const action = btn.querySelector('.btn-label').textContent.toLowerCase();
+                switch (action) {
+                    case 'reset':
+                        modelViewer.cameraOrbit = '0deg 75deg 2m';
+                        modelViewer.resetTurntable();
+                        break;
+                    case 'ar mode':
+                        modelViewer.activateAR();
+                        break;
+                    case 'zoom':
+                        // Toggle zoom mode or handle zoom controls
+                        break;
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+            color: white;
+            z-index: 1000;
+        }
+        
+        model-viewer {
+            width: 100%;
+            height: 100vh;
+            background-color: transparent;
+        }
+            backdrop-filter: blur(10px);
+        }
+
+        .ar-title-container {
+            text-align: center;
+            color: white;
+        }
+
+        .ar-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin: 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .ar-subtitle {
+            font-size: 0.9rem;
+            opacity: 0.8;
+            margin-top: 2px;
+        }
+
+        /* Buttons */
+        .ar-btn {
+            background: rgba(255,255,255,0.2);
+            border: 1px solid rgba(255,255,255,0.3);
+            color: white;
+            border-radius: 50px;
+            padding: 12px 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            font-size: 1.1rem;
+            min-width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .ar-btn:hover {
+            background: rgba(255,255,255,0.3);
+            transform: scale(1.05);
+            border-color: rgba(255,255,255,0.5);
+        }
+
+        .ar-btn:active {
+            transform: scale(0.95);
+        }
+
+        .ar-icon {
+            font-size: 1.2rem;
+        }
+
+        /* Side Panel */
+        .ar-side-panel {
+            position: absolute;
+            top: 70px;
+            right: 20px;
+            width: 320px;
+            max-height: calc(100vh - 180px);
+            background: rgba(0,0,0,0.8);
+            backdrop-filter: blur(15px);
+            border-radius: 15px;
+            border: 1px solid rgba(255,255,255,0.2);
+            color: white;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .ar-side-panel.hidden {
+            transform: translateX(350px);
+            opacity: 0;
+        }
+
+        .ar-side-panel.visible {
+            transform: translateX(0);
+            opacity: 1;
+        }
+
+        .panel-header {
+            padding: 20px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .panel-header h4 {
+            margin: 0;
+            font-size: 1.2rem;
+        }
+
+        .panel-close {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 0;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.3s;
+        }
+
+        .panel-close:hover {
+            background: rgba(255,255,255,0.2);
+        }
+
+        .panel-content {
+            padding: 20px;
+            overflow-y: auto;
+            max-height: calc(100vh - 260px);
+        }
+
+        .info-section h5 {
+            margin: 0 0 10px 0;
+            color: #14b8a6;
+        }
+
+        .instruction-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .instruction-list li {
+            display: flex;
+            align-items: center;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+        }
+
+        .instruction-list .icon {
+            margin-right: 10px;
+            font-size: 1rem;
+        }
+
+        /* Hotspot Info */
+        .hotspot-info {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .hotspot-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .hotspot-header h5 {
+            margin: 0;
+            color: #f59e0b;
+        }
+
+        .hotspot-close {
+            background: none;
+            border: none;
+            color: white;
+            cursor: pointer;
+            font-size: 1.2rem;
+            padding: 5px;
+            border-radius: 50%;
+        }
+
+        .hotspot-description {
+            font-size: 0.9rem;
+            line-height: 1.5;
+            margin-bottom: 15px;
+        }
+
+        .fun-fact-box {
+            display: flex;
+            background: rgba(245, 158, 11, 0.1);
+            border: 1px solid rgba(245, 158, 11, 0.3);
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 15px;
+        }
+
+        .fun-fact-icon {
+            font-size: 1.5rem;
+            margin-right: 12px;
+            flex-shrink: 0;
+        }
+
+        .fun-fact-content strong {
+            color: #f59e0b;
+            font-size: 0.9rem;
+        }
+
+        .fun-fact-content p {
+            margin: 5px 0 0 0;
+            font-size: 0.85rem;
+            line-height: 1.4;
+        }
+
+        /* Controls Panel */
+        .ar-controls-panel {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0,0,0,0.8);
+            backdrop-filter: blur(15px);
+            border-radius: 25px;
+            border: 1px solid rgba(255,255,255,0.2);
+            padding: 15px 20px;
+        }
+
+        .controls-row {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .control-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+            padding: 10px 15px;
+            min-width: auto;
+            height: auto;
+            border-radius: 15px;
+        }
+
+        .btn-label {
+            font-size: 0.7rem;
+            opacity: 0.8;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Hotspot Tooltip */
+        .ar-hotspot-tooltip {
+            position: absolute;
+            background: rgba(0,0,0,0.9);
+            color: white;
+            padding: 12px 16px;
+            border-radius: 10px;
+            border: 1px solid rgba(255,255,255,0.2);
+            max-width: 250px;
+            backdrop-filter: blur(10px);
+            z-index: 1001;
+        }
+
+        .tooltip-title {
+            font-size: 0.9rem;
+            font-weight: bold;
+            margin: 0 0 5px 0;
+            color: #14b8a6;
+        }
+
+        .tooltip-description {
+            font-size: 0.8rem;
+            margin: 0;
+            line-height: 1.3;
+        }
+
+        .tooltip-arrow {
+            position: absolute;
+            bottom: -6px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: 6px solid transparent;
+            border-right: 6px solid transparent;
+            border-top: 6px solid rgba(0,0,0,0.9);
+        }
+
+        /* Progress Indicator */
+        .ar-progress-indicator {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            color: white;
+        }
+
+        .progress-circle {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 15px;
+            position: relative;
+        }
+
+        .progress-fill {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border: 3px solid rgba(255,255,255,0.2);
+            border-top-color: #14b8a6;
+            animation: spin 1s linear infinite;
+        }
+
+        .progress-text {
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Temporary Message */
+        .ar-temp-message {
+            position: fixed;
+            top: 100px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0,0,0,0.8);
+            color: white;
+            padding: 12px 20px;
+            border-radius: 25px;
+            border: 1px solid rgba(255,255,255,0.2);
+            backdrop-filter: blur(10px);
+            font-size: 0.9rem;
+            opacity: 0;
+            transition: all 0.3s ease;
+            z-index: 1002;
+        }
+
+        .ar-temp-message.visible {
+            opacity: 1;
+            transform: translateX(-50%) translateY(10px);
+        }
+
+        /* Error Overlay */
+        .ar-error-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(0,0,0,0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1003;
+        }
+
+        .error-modal {
+            background: rgba(20, 20, 30, 0.95);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            color: white;
+            max-width: 400px;
+            backdrop-filter: blur(15px);
+        }
+
+        .error-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .error-title {
+            font-size: 1.5rem;
+            margin: 0 0 15px 0;
+            color: #f59e0b;
+        }
+
+        .error-message {
+            font-size: 1rem;
+            line-height: 1.5;
+            margin: 0 0 25px 0;
+            opacity: 0.9;
+        }
+
+        .error-action-btn {
+            background: linear-gradient(135deg, #14b8a6, #0891b2);
+            border: none;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .error-action-btn:hover {
+            background: linear-gradient(135deg, #0891b2, #14b8a6);
+            transform: scale(1.05);
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 768px) {
+            .ar-header {
+                height: 60px;
+                padding: 0 15px;
+            }
+
+            .ar-title {
+                font-size: 1.2rem;
+            }
+
+            .ar-subtitle {
+                font-size: 0.8rem;
+            }
+
+            .ar-side-panel {
+                width: calc(100vw - 30px);
+                right: 15px;
+                top: 60px;
+                max-height: calc(100vh - 150px);
+            }
+
+            .ar-side-panel.hidden {
+                transform: translateX(calc(100vw - 10px));
+            }
+
+            .controls-row {
+                gap: 10px;
+            }
+
+            .control-btn {
+                padding: 8px 12px;
+            }
+
+            .btn-label {
+                font-size: 0.6rem;
+            }
+
+            .ar-btn {
+                padding: 10px 12px;
+                min-width: 44px;
+                height: 44px;
+            }
+
+            .error-modal {
+                margin: 20px;
+                padding: 30px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .ar-controls-panel {
+                bottom: 20px;
+                left: 15px;
+                right: 15px;
+                transform: none;
+            }
+
+            .controls-row {
+                justify-content: space-around;
+            }
+
+            .ar-hotspot-tooltip {
+                max-width: 200px;
+                font-size: 0.8rem;
+            }
+        }
+
+        /* Landscape Mobile */
+        @media (max-height: 500px) and (orientation: landscape) {
+            .ar-header {
+                height: 50px;
+            }
+
+            .ar-title {
+                font-size: 1rem;
+            }
+
+            .ar-side-panel {
+                top: 50px;
+                max-height: calc(100vh - 120px);
+            }
+
+            .ar-controls-panel {
+                bottom: 15px;
+            }
+        }
+
+        /* High DPI Displays */
+        @media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+            .ar-interface {
+                -webkit-font-smoothing: antialiased;
+                -moz-osx-font-smoothing: grayscale;
+            }
+        }
+
+        /* Animation Classes */
+        .slide-in-right {
+            animation: slideInRight 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .slide-out-right {
+            animation: slideOutRight 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .fade-in {
+            animation: fadeIn 0.3s ease;
+        }
+
+        .fade-out {
+            animation: fadeOut 0.3s ease;
+        }
+
+        @keyframes slideInRight {
+            0% {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            100% {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideOutRight {
+            0% {
+                transform: translateX(0);
+                opacity: 1;
+            }
+            100% {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+        }
+
+        @keyframes fadeIn {
+            0% { opacity: 0; }
+            100% { opacity: 1; }
+        }
+
+        @keyframes fadeOut {
+            0% { opacity: 1; }
+            100% { opacity: 0; }
+        }
+
+        /* Accessibility */
+        .ar-btn:focus,
+        .panel-close:focus,
+        .hotspot-close:focus,
+        .error-action-btn:focus {
+            outline: 2px solid #14b8a6;
+            outline-offset: 2px;
+        }
+
+        /* High contrast mode support */
+        @media (prefers-contrast: high) {
+            .ar-btn,
+            .ar-side-panel,
+            .ar-controls-panel {
+                border-width: 2px;
+            }
+        }
+
+        /* Reduced motion support */
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Main container -->
+    <div id="ar-container">
+        <!-- Model Viewer -->
+        <model-viewer
+            id="monumentViewer"
+            src="assets/models/taj-mahal/present/model.gltf"
+            camera-controls
+            auto-rotate="false"
+            exposure="1"
+            shadow-intensity="1"
+            environment-image="neutral">
+        </model-viewer>
+
+        <!-- Controls container -->
+        <div id="controls">
+            <button id="resetView" class="control-btn">Reset View</button>
+        </div>
+    </div>
+
+        <!-- AR Side Panel -->
+        <aside class="ar-side-panel visible" id="arInfoPanel" role="complementary">
+            <div class="panel-header">
+                <h2>Monument Details</h2>
+                <button class="panel-close" id="panelCloseBtn" aria-label="Close info panel">×</button>
+            </div>
+            
+            <div class="panel-content" id="panelContent">
+                <div class="info-section">
+                    <h3>How to Explore</h3>
+                    <ul class="instruction-list" role="list">
+                        <li role="listitem"><span class="icon" aria-hidden="true">🖱️</span> Click and drag to rotate</li>
+                        <li role="listitem"><span class="icon" aria-hidden="true">📱</span> Pinch to zoom in/out</li>
+                        <li role="listitem"><span class="icon" aria-hidden="true">💡</span> Tap hotspots to learn more</li>
+                        <li role="listitem"><span class="icon" aria-hidden="true">⌨️</span> Press R to reset view</li>
+                    </ul>
+                </div>
+                
+                <div class="hotspot-info" id="hotspotInfo" style="display: none;" role="region" aria-live="polite">
+                    <!-- Hotspot details will be dynamically inserted here -->
+                </div>
+            </div>
+        </aside>
+
+        <!-- AR Controls Panel -->
+        <nav class="ar-controls-panel" id="arControlsPanel" role="navigation" aria-label="AR controls">
+            <div class="controls-row">
+                <button class="ar-btn control-btn" id="resetViewBtn" title="Reset camera view" aria-label="Reset view">
+                    <span class="ar-icon" aria-hidden="true">🔄</span>
+                    <span class="btn-label">Reset</span>
+                </button>
+                
+                <button class="ar-btn control-btn" id="wireframeBtn" title="Toggle wireframe mode" aria-label="Toggle wireframe">
+                    <span class="ar-icon" aria-hidden="true">📐</span>
+                    <span class="btn-label">Wireframe</span>
+                </button>
+                
+                <button class="ar-btn control-btn" id="screenshotBtn" title="Take screenshot" aria-label="Take screenshot">
+                    <span class="ar-icon" aria-hidden="true">📸</span>
+                    <span class="btn-label">Screenshot</span>
+                </button>
+                
+                <button class="ar-btn control-btn" id="infoToggleBtn" title="Toggle information panel" aria-label="Toggle info">
+                    <span class="ar-icon" aria-hidden="true">ℹ️</span>
+                    <span class="btn-label">Info</span>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Hotspot Tooltip -->
+        <div class="ar-hotspot-tooltip" id="arHotspotTooltip" style="display: none;" role="tooltip">
+            <div class="tooltip-content">
+                <h4 class="tooltip-title"></h4>
+                <p class="tooltip-description"></p>
+            </div>
+            <div class="tooltip-arrow"></div>
+        </div>
+
+        <!-- Progress Indicator -->
+        <div class="ar-progress-indicator" id="arProgressIndicator" style="display: none;" role="status" aria-live="polite">
+            <div class="progress-circle">
+                <div class="progress-fill"></div>
+            </div>
+            <div class="progress-text">Loading...</div>
+        </div>
+
+    </div>
+
+    <!-- Template Scripts -->
+    <script>
+        // AR Overlay Template functionality
+        // This file serves as a template and reference for the AR interface
+        
+        // Event handlers for template demonstration
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('AR Overlay template loaded');
+            
+            // These handlers would normally be managed by ar-ui.js
+            setupTemplateHandlers();
+        });
+
+        function setupTemplateHandlers() {
+            // Close button
+            const closeBtn = document.getElementById('arCloseBtn');
+            if (closeBtn) {
+                closeBtn.addEventListener('click', () => {
+                    console.log('AR Close clicked');
+                });
+            }
+
+            // Info toggle
+            const infoToggle = document.getElementById('infoToggleBtn');
+            if (infoToggle) {
+                infoToggle.addEventListener('click', () => {
+                    toggleInfoPanel();
+                });
+            }
+
+            // Panel close
+            const panelClose = document.getElementById('panelCloseBtn');
+            if (panelClose) {
+                panelClose.addEventListener('click', () => {
+                    hideInfoPanel();
+                });
+            }
+        }
+
+        function toggleInfoPanel() {
+            const panel = document.getElementById('arInfoPanel');
+            if (panel) {
+                panel.classList.toggle('hidden');
+                panel.classList.toggle('visible');
+            }
+        }
+
+        function hideInfoPanel() {
+            const panel = document.getElementById('arInfoPanel');
+            if (panel) {
+                panel.classList.add('hidden');
+                panel.classList.remove('visible');
+            }
+        }
+
+        function showInfoPanel() {
+            const panel = document.getElementById('arInfoPanel');
+            if (panel) {
+                panel.classList.remove('hidden');
+                panel.classList.add('visible');
+            }
+        }
+
+        // Template utility functions
+        function updateMonumentTitle(title) {
+            const titleElement = document.getElementById('arTitle');
+            if (titleElement) {
+                titleElement.textContent = title.toUpperCase();
+            }
+        }
+
+        function showHotspotInfo(config) {
+            const hotspotInfo = document.getElementById('hotspotInfo');
+            if (hotspotInfo) {
+                hotspotInfo.innerHTML = `
+                    <div class="hotspot-header">
+                        <h3>${config.title}</h3>
+                        <button class="hotspot-close" onclick="clearHotspotInfo()">×</button>
+                    </div>
+                    <div class="hotspot-details">
+                        <p class="hotspot-description">${config.description}</p>
+                        ${config.funFact ? `
+                            <div class="fun-fact-box">
+                                <div class="fun-fact-icon">💡</div>
+                                <div class="fun-fact-content">
+                                    <strong>Fun Fact:</strong>
+                                    <p>${config.funFact}</p>
+                                </div>
+                            </div>
+                        ` : ''}
+                    </div>
+                `;
+                hotspotInfo.style.display = 'block';
+                showInfoPanel();
+            }
+        }
+
+        function clearHotspotInfo() {
+            const hotspotInfo = document.getElementById('hotspotInfo');
+            if (hotspotInfo) {
+                hotspotInfo.style.display = 'none';
+            }
+        }
+
+        // Export template functions for external use
+        if (typeof window !== 'undefined') {
+            window.AROverlayTemplate = {
+                toggleInfoPanel,
+                showInfoPanel,
+                hideInfoPanel,
+                updateMonumentTitle,
+                showHotspotInfo,
+                clearHotspotInfo
+            };
+        }
+    </script>
+</body>
+</html>

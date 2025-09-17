@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Qutub Minar - DRISHTI Cultural Navigator</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="monument-detail.css">
+    <link rel="stylesheet" href="ar-styles.css">
+    <!-- model-viewer Web Component -->
+    <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.0.0/model-viewer.min.js"></script>
+</head>
+<body>
+    <!-- Navigation Header -->
+    <header class="detail-header">
+        <div class="container">
+            <nav class="detail-nav">
+                <a href="index.html" class="back-btn">← Back to Explorer</a>
+                <h1 class="logo">
+                    <span class="logo-icon">🕉️</span>
+                    DRISHTI
+                </h1>
+                <button class="ar-launch-btn" id="launchAR">🥽 Launch AR</button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="monument-hero">
+        <div class="hero-image-container">
+            <img src="assets/images/qutab-minar.jpg" alt="Qutub Minar" class="hero-image">
+            <div class="hero-overlay">
+                <div class="container">
+                    <div class="hero-content">
+                        <h1 class="monument-name">Qutub Minar</h1>
+                        <p class="monument-subtitle">Victory Tower of Delhi</p>
+                        <div class="monument-meta">
+                            <span class="meta-item">📍 Delhi</span>
+                            <span class="meta-item">🏛️ Indo-Islamic Architecture</span>
+                            <span class="meta-item">🌍 UNESCO World Heritage</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AR Experience Container -->
+    <div id="arContainer" class="ar-container hidden">
+        <!-- Will be populated by DrishtiARViewer -->
+    </div>
+
+    <!-- Quick Stats -->
+    <section class="quick-stats">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">📅</div>
+                    <div class="stat-number">1192-1220</div>
+                    <div class="stat-label">Construction Period</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">📏</div>
+                    <div class="stat-number">73m</div>
+                    <div class="stat-label">Tower Height</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🔄</div>
+                    <div class="stat-number">379</div>
+                    <div class="stat-label">Spiral Steps</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">✨</div>
+                    <div class="stat-number">5</div>
+                    <div class="stat-label">Distinct Storeys</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <section class="monument-content">
+        <div class="container">
+            <div class="content-grid">
+                <!-- Content sections will be added here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Scripts -->
+    <script src="ar-viewer.js"></script>
+    <script src="model-loader.js"></script>
+    <script src="monument-detail.js"></script>
+</body>
+</html>

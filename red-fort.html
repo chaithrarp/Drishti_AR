@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Red Fort - DRISHTI Cultural Navigator</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="monument-detail.css">
+    <link rel="stylesheet" href="ar-styles.css">
+    <!-- model-viewer Web Component -->
+    <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.0.0/model-viewer.min.js"></script>
+</head>
+<body>
+    <!-- Navigation Header -->
+    <header class="detail-header">
+        <div class="container">
+            <nav class="detail-nav">
+                <a href="index.html" class="back-btn">← Back to Explorer</a>
+                <h1 class="logo">
+                    <span class="logo-icon">🕉️</span>
+                    DRISHTI
+                </h1>
+                <button class="ar-launch-btn" id="launchAR">🥽 Launch AR</button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="monument-hero">
+        <div class="hero-image-container">
+            <img src="assets/images/red-fort.jpeg" alt="Red Fort" class="hero-image">
+            <div class="hero-overlay">
+                <div class="container">
+                    <div class="hero-content">
+                        <h1 class="monument-name">Red Fort</h1>
+                        <p class="monument-subtitle">Symbol of Mughal Power</p>
+                        <div class="monument-meta">
+                            <span class="meta-item">📍 Delhi</span>
+                            <span class="meta-item">🏛️ Mughal Architecture</span>
+                            <span class="meta-item">🌍 UNESCO World Heritage</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AR Experience Container -->
+    <div id="arContainer" class="ar-container hidden">
+        <!-- Will be populated by DrishtiARViewer -->
+    </div>
+
+    <!-- Quick Stats -->
+    <section class="quick-stats">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">📅</div>
+                    <div class="stat-number">1638-1648</div>
+                    <div class="stat-label">Construction Period</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">📏</div>
+                    <div class="stat-number">2.4 km</div>
+                    <div class="stat-label">Wall Length</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">⚜️</div>
+                    <div class="stat-number">254</div>
+                    <div class="stat-label">Historic Rooms</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🏺</div>
+                    <div class="stat-number">375</div>
+                    <div class="stat-label">Years of History</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <section class="monument-content">
+        <div class="container">
+            <div class="content-grid">
+                <!-- Content sections will be added here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Scripts -->
+    <script src="ar-viewer.js"></script>
+    <script src="model-loader.js"></script>
+    <script src="monument-detail.js"></script>
+</body>
+</html>
