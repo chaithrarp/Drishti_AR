@@ -6,9 +6,9 @@
     <title>Red Fort - DRISHTI Cultural Navigator</title>
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="monument-detail.css">
-    <link rel="stylesheet" href="ar-styles.css">
-    <!-- model-viewer Web Component -->
-    <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.0.0/model-viewer.min.js"></script>
+    <link rel="stylesheet" href="voice-controls.css">
+<script src="voice-system.js"></script>
+    <script src="monument-detail.js"></script>
 </head>
 <body>
     <!-- Navigation Header -->
@@ -33,10 +33,10 @@
                 <div class="container">
                     <div class="hero-content">
                         <h1 class="monument-name">Red Fort</h1>
-                        <p class="monument-subtitle">Symbol of Mughal Power</p>
+                        <p class="monument-subtitle">Fortress of Mughal Power</p>
                         <div class="monument-meta">
-                            <span class="meta-item">📍 Delhi</span>
-                            <span class="meta-item">🏛️ Mughal Architecture</span>
+                            <span class="meta-item">📍 Delhi, India</span>
+                            <span class="meta-item">🏛️ Indo-Islamic Architecture</span>
                             <span class="meta-item">🌍 UNESCO World Heritage</span>
                         </div>
                     </div>
@@ -60,19 +60,19 @@
                     <div class="stat-label">Construction Period</div>
                 </div>
                 <div class="stat-card">
+                    <div class="stat-icon">🧱</div>
+                    <div class="stat-number">254 acres</div>
+                    <div class="stat-label">Total Area</div>
+                </div>
+                <div class="stat-card">
                     <div class="stat-icon">📏</div>
-                    <div class="stat-number">2.4 km</div>
-                    <div class="stat-label">Wall Length</div>
+                    <div class="stat-number">2.41 km</div>
+                    <div class="stat-label">Wall Perimeter</div>
                 </div>
                 <div class="stat-card">
-                    <div class="stat-icon">⚜️</div>
-                    <div class="stat-number">254</div>
-                    <div class="stat-label">Historic Rooms</div>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-icon">🏺</div>
-                    <div class="stat-number">375</div>
-                    <div class="stat-label">Years of History</div>
+                    <div class="stat-icon">👑</div>
+                    <div class="stat-number">200 Years</div>
+                    <div class="stat-label">Mughal Capital</div>
                 </div>
             </div>
         </div>
@@ -82,14 +82,217 @@
     <section class="monument-content">
         <div class="container">
             <div class="content-grid">
-                <!-- Content sections will be added here -->
+                <!-- Story Section -->
+                <div class="content-section">
+                    <h2 class="section-title">
+                        <span class="title-icon">📚</span>
+                        The Power Palace
+                    </h2>
+                    <div class="story-content">
+                        <p class="story-paragraph">
+                            The Red Fort, or Lal Qila, served as the main residence of the Mughal emperors for nearly 200 years. Built by Emperor Shah Jahan when he moved his capital from Agra to Delhi, it represents the pinnacle of Mughal creativity.
+                        </p>
+                        <p class="story-paragraph">
+                            From its walls, India's Prime Ministers have delivered Independence Day speeches since 1947, making it a symbol of both Mughal grandeur and modern India's sovereignty.
+                        </p>
+                        <div class="highlight-box">
+                            <h4>💎 Did You Know?</h4>
+                            <p>The famous phrase "Agar firdaus bar ru-ye zamin ast, hamin ast-o hamin ast-o hamin ast" (If there is paradise on earth, it is here, it is here, it is here) was inscribed in the Diwan-i-Khas!</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Architecture Section -->
+                <div class="content-section">
+                    <h2 class="section-title">
+                        <span class="title-icon">🏗️</span>
+                        Architectural Splendor
+                    </h2>
+                    <div class="architecture-grid">
+                        <div class="arch-feature">
+                            <h4>🚪 Lahori Gate</h4>
+                            <p>The main entrance facing Lahore, featuring massive red sandstone walls and intricate geometric patterns.</p>
+                        </div>
+                        <div class="arch-feature">
+                            <h4>🏛️ Diwan-i-Am</h4>
+                            <p>Hall of Public Audiences where the emperor met common people, featuring the famous Peacock Throne platform.</p>
+                        </div>
+                        <div class="arch-feature">
+                            <h4>👑 Diwan-i-Khas</h4>
+                            <p>Hall of Private Audiences with white marble and precious stone inlay work for private meetings with nobles.</p>
+                        </div>
+                        <div class="arch-feature">
+                            <h4>🏰 Rang Mahal</h4>
+                            <p>Palace of Colors with a marble lotus-shaped fountain and mirrored ceiling that once housed royal women.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Historical Timeline -->
+                <div class="content-section">
+                    <h2 class="section-title">
+                        <span class="title-icon">⏰</span>
+                        Historical Timeline
+                    </h2>
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <div class="timeline-date">1638</div>
+                            <div class="timeline-content">
+                                <h4>Foundation Laid</h4>
+                                <p>Shah Jahan begins construction of his new capital Shahjahanabad with the Red Fort as its centerpiece.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-date">1648</div>
+                            <div class="timeline-content">
+                                <h4>Construction Complete</h4>
+                                <p>The magnificent fortress palace is completed after 10 years, becoming the seat of Mughal power.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-date">1739</div>
+                            <div class="timeline-content">
+                                <h4>Persian Invasion</h4>
+                                <p>Nadir Shah invades Delhi and loots the fort, including the famous Peacock Throne and Kohinoor diamond.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-date">1857</div>
+                            <div class="timeline-content">
+                                <h4>Last Emperor</h4>
+                                <p>Bahadur Shah Zafar II, the last Mughal emperor, is captured by British forces during the Indian Rebellion.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-date">1947</div>
+                            <div class="timeline-content">
+                                <h4>Independence Symbol</h4>
+                                <p>Prime Minister Nehru hoists the tricolor and delivers the first Independence Day speech from its ramparts.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Fun Facts -->
+                <div class="content-section">
+                    <h2 class="section-title">
+                        <span class="title-icon">🎯</span>
+                        Fascinating Facts
+                    </h2>
+                    <div class="facts-grid">
+                        <div class="fact-card">
+                            <div class="fact-icon">💰</div>
+                            <h4>Costly Construction</h4>
+                            <p>Cost approximately 1 crore rupees in 1648 - equivalent to billions today</p>
+                        </div>
+                        <div class="fact-card">
+                            <div class="fact-icon">🌊</div>
+                            <h4>River Channel</h4>
+                            <p>Had a canal called Nahr-i-Bahisht (Stream of Paradise) flowing through the royal apartments</p>
+                        </div>
+                        <div class="fact-card">
+                            <div class="fact-icon">🎨</div>
+                            <h4>Lost Treasures</h4>
+                            <p>Once housed the legendary Peacock Throne worth $1 billion in today's money</p>
+                        </div>
+                        <div class="fact-card">
+                            <div class="fact-icon">🏛️</div>
+                            <h4>Multiple Palaces</h4>
+                            <p>Contains six main palaces and numerous smaller buildings within its walls</p>
+                        </div>
+                        <div class="fact-card">
+                            <div class="fact-icon">🔴</div>
+                            <h4>Red Sandstone</h4>
+                            <p>Built entirely from red sandstone quarried from Rajasthan, giving it the distinctive color</p>
+                        </div>
+                        <div class="fact-card">
+                            <div class="fact-icon">📐</div>
+                            <h4>Perfect Planning</h4>
+                            <p>Designed as an irregular octagon with two main gates - Lahori and Delhi Gate</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AR Experience Section -->
+    <section class="ar-experience-section">
+        <div class="container">
+            <div class="ar-promo">
+                <div class="ar-promo-content">
+                    <h2>🥽 Experience Red Fort in AR</h2>
+                    <p>Walk through the corridors of Mughal power</p>
+                    <div class="ar-features">
+                        <span class="ar-feature">🏰 Palace Exploration</span>
+                        <span class="ar-feature">👑 Throne Room View</span>
+                        <span class="ar-feature">🎭 Historical Scenes</span>
+                        <span class="ar-feature">📱 Place in Your Space</span>
+                    </div>
+                    <button class="cta-ar-btn" id="ctaARBtn">Launch AR Experience</button>
+                </div>
+                <div class="ar-promo-visual">
+                    <div class="ar-phone-mockup">
+                        <div class="ar-screen">
+                            <div class="ar-taj-model">🏰</div>
+                            <div class="ar-ui-elements">
+                                <div class="ar-hotspot" style="top: 30%; left: 20%;">ℹ️</div>
+                                <div class="ar-hotspot" style="top: 40%; right: 25%;">📍</div>
+                                <div class="ar-hotspot" style="bottom: 35%; left: 30%;">🔍</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Related Monuments -->
+    <section class="related-monuments">
+        <div class="container">
+            <h2 class="section-title">Explore More Monuments</h2>
+            <div class="related-grid">
+                <a href="taj-mahal.html" class="related-card">
+                    <img src="assets/images/taj-mahal.jpg" alt="Taj Mahal">
+                    <div class="related-content">
+                        <h4>Taj Mahal</h4>
+                        <p>Shah Jahan's monument of love</p>
+                    </div>
+                </a>
+                <a href="qutub-minar.html" class="related-card">
+                    <img src="assets/images/qutab-minar.jpg" alt="Qutub Minar">
+                    <div class="related-content">
+                        <h4>Qutub Minar</h4>
+                        <p>Delhi's towering victory monument</p>
+                    </div>
+                </a>
+                <a href="hampi.html" class="related-card">
+                    <img src="assets/images/Hampi.jpg" alt="Hampi">
+                    <div class="related-content">
+                        <h4>Hampi Ruins</h4>
+                        <p>Ancient Vijayanagara empire</p>
+                    </div>
+                </a>
             </div>
         </div>
     </section>
 
     <!-- Scripts -->
     <script src="ar-viewer.js"></script>
-    <script src="model-loader.js"></script>
+    <script src="ar-ui.js"></script>
     <script src="monument-detail.js"></script>
+    <script>
+        // Initialize AR Viewer
+        const arViewer = new DrishtiARViewer();
+        
+        // Connect AR launch buttons
+        document.getElementById('launchAR').addEventListener('click', () => {
+            arViewer.launchAR('red-fort');
+        });
+        
+        document.getElementById('ctaARBtn').addEventListener('click', () => {
+            arViewer.launchAR('red-fort');
+        });
+    </script>
 </body>
 </html>

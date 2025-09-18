@@ -587,6 +587,13 @@ class DrishtiARViewer {
 
     onHotspotClick(hotspotConfig) {
         console.log('Hotspot clicked:', hotspotConfig.title);
+    this.showHotspotInfo(hotspotConfig);
+    
+    // ADD THIS LINE:
+    if (window.voiceSystem) {
+        window.voiceSystem.speakText(`${hotspotConfig.title}. ${hotspotConfig.description}`);
+    }
+        console.log('Hotspot clicked:', hotspotConfig.title);
         this.showHotspotInfo(hotspotConfig);
         
         // Dispatch custom event for external listeners

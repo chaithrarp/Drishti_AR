@@ -8,17 +8,13 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.0.0/model-viewer.min.js"></script>
     
-    <!-- DRISHTI AR Components -->
-    <script src="ar-viewer.js"></script>
-    <script src="model-loader.js"></script>
-    <script src="ar-ui.js"></script>
-    <link rel="stylesheet" href="ar-controls.css">
     <style>
         /* Basic reset */
         body {
             margin: 0;
             background: #000;
             font-family: Arial, sans-serif;
+            overflow: hidden;
         }
 
         /* Container for model-viewer */
@@ -28,43 +24,14 @@
             position: relative;
         }
 
-        /* Controls container */
-        #controls {
-            position: fixed;
-            bottom: 20px;
-            left: 50%;
-            transform: translateX(-50%);
-            display: flex;
-            gap: 10px;
-            padding: 10px;
-            background: rgba(0, 0, 0, 0.7);
-            border-radius: 10px;
-            z-index: 1000;
-        }
-
-        /* Button style */
-        .control-btn {
-            background: rgba(255, 255, 255, 0.2);
-            border: 1px solid rgba(255, 255, 255, 0.3);
-            color: white;
-            padding: 10px 15px;
-            border-radius: 5px;
-            cursor: pointer;
-            font-size: 14px;
-            transition: all 0.3s ease;
-        }
-
-        .control-btn:hover {
-            background: rgba(255, 255, 255, 0.3);
-        }
-
-        #ar-container {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100vw;
+        model-viewer {
+            width: 100%;
             height: 100vh;
             background-color: #000;
+            --poster-color: transparent;
+            --progress-mask: transparent;
+            --progress-bar-color: transparent;
+            --progress-bar-height: 0;
         }
 
         /* Hide ALL model-viewer controls and UI */
@@ -88,16 +55,6 @@
             pointer-events: none !important;
         }
 
-        model-viewer {
-            width: 100%;
-            height: 100vh;
-            background-color: #000;
-            --poster-color: transparent;
-            --progress-mask: transparent;
-            --progress-bar-color: transparent;
-            --progress-bar-height: 0;
-        }
-
         /* Header */
         .ar-header {
             position: absolute;
@@ -113,275 +70,6 @@
             justify-content: space-between;
             padding: 0 20px;
             z-index: 1000;
-        }
-
-        .ar-title-container {
-            text-align: center;
-            color: white;
-        }
-
-        .ar-title {
-            font-size: 1.5rem;
-            font-weight: bold;
-            margin: 0;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
-        }
-
-        .ar-subtitle {
-            font-size: 0.9rem;
-            opacity: 0.8;
-            margin-top: 2px;
-        }
-
-        /* Buttons */
-        .ar-btn {
-            background: rgba(255,255,255,0.2);
-            border: 1px solid rgba(255,255,255,0.3);
-            color: white;
-            border-radius: 50px;
-            padding: 12px 16px;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            backdrop-filter: blur(10px);
-            font-size: 1.1rem;
-            min-width: 50px;
-            height: 50px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .ar-btn:hover {
-            background: rgba(255,255,255,0.3);
-            transform: scale(1.05);
-            border-color: rgba(255,255,255,0.5);
-        }
-
-        .ar-btn:active {
-            transform: scale(0.95);
-        }
-
-        .ar-icon {
-            font-size: 1.2rem;
-        }
-
-        /* Controls Panel */
-        .ar-controls-panel {
-            position: absolute;
-            bottom: 30px;
-            left: 50%;
-            transform: translateX(-50%);
-            background: rgba(0,0,0,0.8);
-            backdrop-filter: blur(15px);
-            border-radius: 25px;
-            border: 1px solid rgba(255,255,255,0.2);
-            padding: 15px 20px;
-            display: flex;
-            gap: 15px;
-        }
-
-        .control-btn {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 5px;
-            padding: 10px 15px;
-            min-width: auto;
-            height: auto;
-            border-radius: 15px;
-        }
-
-        .btn-label {
-            font-size: 0.7rem;
-            opacity: 0.8;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-
-        /* Progress Indicator */
-        .ar-progress-indicator {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            text-align: center;
-            color: white;
-        }
-
-        .progress-circle {
-            width: 80px;
-            height: 80px;
-            margin: 0 auto 15px;
-            position: relative;
-        }
-
-        .progress-fill {
-            width: 100%;
-            height: 100%;
-            border-radius: 50%;
-            border: 3px solid rgba(255,255,255,0.2);
-            border-top-color: #14b8a6;
-            animation: spin 1s linear infinite;
-        }
-
-        @keyframes spin {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
-        }
-
-        /* Mobile Responsiveness */
-        @media (max-width: 768px) {
-            .ar-header {
-                height: 60px;
-                padding: 0 15px;
-            }
-            
-            .ar-title {
-                font-size: 1.2rem;
-            }
-            
-            .ar-subtitle {
-                font-size: 0.8rem;
-            }
-            
-            .ar-controls-panel {
-                bottom: 20px;
-            }
-            
-            .control-btn {
-                padding: 8px 12px;
-            }
-        }
-    </style>
-</head>
-<body>
-    <div class="ar-interface">
-        <div class="ar-header">
-            <div class="ar-title-container">
-                <h1 class="ar-title">MONUMENT</h1>
-                <p class="ar-subtitle">Interactive 3D Experience</p>
-            </div>
-            <button class="ar-btn" onclick="window.close()">⛶</button>
-        </div>
-
-        <div class="ar-controls-panel">
-            <button class="ar-btn control-btn">
-                <span class="ar-icon">🔄</span>
-                <span class="btn-label">Reset</span>
-            </button>
-            <button class="ar-btn control-btn">
-                <span class="ar-icon">📍</span>
-                <span class="btn-label">AR Mode</span>
-            </button>
-            <button class="ar-btn control-btn">
-                <span class="ar-icon">🔍</span>
-                <span class="btn-label">Zoom</span>
-            </button>
-        </div>
-    </div>
-    
-    <div id="ar-container">
-        <model-viewer
-            id="monument-model"
-            camera-controls
-            ar
-            ar-modes="webxr scene-viewer quick-look"
-            ar-scale="auto"
-            auto-rotate
-            shadow-intensity="1"
-            environment-image="neutral">
-        </model-viewer>
-    </div>
-
-    <div class="ar-progress-indicator" id="loadingIndicator">
-        <div class="progress-circle">
-            <div class="progress-fill"></div>
-        </div>
-        <p class="progress-text">Loading 3D Model...</p>
-    </div>
-
-    <script>
-        // Get the monument ID from URL parameters
-        const urlParams = new URLSearchParams(window.location.search);
-        const monumentId = urlParams.get('monument');
-        
-        // Initialize the model viewer when the page loads
-        document.addEventListener('DOMContentLoaded', async () => {
-            const modelViewer = document.querySelector('#monument-model');
-            const loadingIndicator = document.getElementById('loadingIndicator');
-            
-            if (!modelViewer || !monumentId) return;
-
-            // Set the model path based on the monument ID
-            const modelPath = `assets/models/${monumentId}/present/model.gltf`;
-            modelViewer.src = modelPath;
-            
-            // Handle model loading states
-            modelViewer.addEventListener('load', () => {
-                loadingIndicator.style.display = 'none';
-            });
-
-            modelViewer.addEventListener('error', () => {
-                loadingIndicator.innerHTML = '<p class="progress-text">Error loading model</p>';
-            });
-            
-            // Add comprehensive event listeners for debugging
-            modelViewer.addEventListener('ar-status', (event) => {
-                console.log('AR Status:', event.detail.status);
-                if (event.detail.status === 'failed') {
-                    console.error('AR mode failed to start');
-                }
-            });
-
-            modelViewer.addEventListener('load', (event) => {
-                console.log('Model loaded successfully');
-                loadingIndicator.style.display = 'none';
-            });
-
-            modelViewer.addEventListener('error', (event) => {
-                console.error('Error loading model:', event.detail);
-                loadingIndicator.innerHTML = `
-                    <div class="progress-text">
-                        Error loading model:<br>
-                        ${event.detail.type}<br>
-                        Please check if the model file exists
-                    </div>
-                `;
-            });
-
-            // Initialize controls
-            document.querySelector('.ar-controls-panel').addEventListener('click', (e) => {
-                const btn = e.target.closest('.control-btn');
-                if (!btn) return;
-
-                const action = btn.querySelector('.btn-label').textContent.toLowerCase();
-                switch (action) {
-                    case 'reset':
-                        modelViewer.cameraOrbit = '0deg 75deg 2m';
-                        modelViewer.resetTurntable();
-                        break;
-                    case 'ar mode':
-                        modelViewer.activateAR();
-                        break;
-                    case 'zoom':
-                        // Toggle zoom mode or handle zoom controls
-                        break;
-                }
-            });
-        });
-    </script>
-</body>
-</html>
-            color: white;
-            z-index: 1000;
-        }
-        
-        model-viewer {
-            width: 100%;
-            height: 100vh;
-            background-color: transparent;
-        }
-            backdrop-filter: blur(10px);
         }
 
         .ar-title-container {
@@ -468,7 +156,7 @@
             align-items: center;
         }
 
-        .panel-header h4 {
+        .panel-header h2 {
             margin: 0;
             font-size: 1.2rem;
         }
@@ -499,7 +187,7 @@
             max-height: calc(100vh - 260px);
         }
 
-        .info-section h5 {
+        .info-section h3 {
             margin: 0 0 10px 0;
             color: #14b8a6;
         }
@@ -521,67 +209,6 @@
             font-size: 1rem;
         }
 
-        /* Hotspot Info */
-        .hotspot-info {
-            margin-top: 20px;
-            padding-top: 20px;
-            border-top: 1px solid rgba(255,255,255,0.1);
-        }
-
-        .hotspot-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 15px;
-        }
-
-        .hotspot-header h5 {
-            margin: 0;
-            color: #f59e0b;
-        }
-
-        .hotspot-close {
-            background: none;
-            border: none;
-            color: white;
-            cursor: pointer;
-            font-size: 1.2rem;
-            padding: 5px;
-            border-radius: 50%;
-        }
-
-        .hotspot-description {
-            font-size: 0.9rem;
-            line-height: 1.5;
-            margin-bottom: 15px;
-        }
-
-        .fun-fact-box {
-            display: flex;
-            background: rgba(245, 158, 11, 0.1);
-            border: 1px solid rgba(245, 158, 11, 0.3);
-            border-radius: 10px;
-            padding: 15px;
-            margin-bottom: 15px;
-        }
-
-        .fun-fact-icon {
-            font-size: 1.5rem;
-            margin-right: 12px;
-            flex-shrink: 0;
-        }
-
-        .fun-fact-content strong {
-            color: #f59e0b;
-            font-size: 0.9rem;
-        }
-
-        .fun-fact-content p {
-            margin: 5px 0 0 0;
-            font-size: 0.85rem;
-            line-height: 1.4;
-        }
-
         /* Controls Panel */
         .ar-controls-panel {
             position: absolute;
@@ -593,12 +220,8 @@
             border-radius: 25px;
             border: 1px solid rgba(255,255,255,0.2);
             padding: 15px 20px;
-        }
-
-        .controls-row {
             display: flex;
             gap: 15px;
-            align-items: center;
         }
 
         .control-btn {
@@ -619,44 +242,6 @@
             letter-spacing: 0.5px;
         }
 
-        /* Hotspot Tooltip */
-        .ar-hotspot-tooltip {
-            position: absolute;
-            background: rgba(0,0,0,0.9);
-            color: white;
-            padding: 12px 16px;
-            border-radius: 10px;
-            border: 1px solid rgba(255,255,255,0.2);
-            max-width: 250px;
-            backdrop-filter: blur(10px);
-            z-index: 1001;
-        }
-
-        .tooltip-title {
-            font-size: 0.9rem;
-            font-weight: bold;
-            margin: 0 0 5px 0;
-            color: #14b8a6;
-        }
-
-        .tooltip-description {
-            font-size: 0.8rem;
-            margin: 0;
-            line-height: 1.3;
-        }
-
-        .tooltip-arrow {
-            position: absolute;
-            bottom: -6px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 0;
-            height: 0;
-            border-left: 6px solid transparent;
-            border-right: 6px solid transparent;
-            border-top: 6px solid rgba(0,0,0,0.9);
-        }
-
         /* Progress Indicator */
         .ar-progress-indicator {
             position: absolute;
@@ -665,6 +250,7 @@
             transform: translate(-50%, -50%);
             text-align: center;
             color: white;
+            z-index: 999;
         }
 
         .progress-circle {
@@ -693,380 +279,286 @@
             100% { transform: rotate(360deg); }
         }
 
-        /* Temporary Message */
-        .ar-temp-message {
-            position: fixed;
-            top: 100px;
-            left: 50%;
-            transform: translateX(-50%);
-            background: rgba(0,0,0,0.8);
-            color: white;
-            padding: 12px 20px;
-            border-radius: 25px;
-            border: 1px solid rgba(255,255,255,0.2);
-            backdrop-filter: blur(10px);
-            font-size: 0.9rem;
-            opacity: 0;
-            transition: all 0.3s ease;
-            z-index: 1002;
-        }
-
-        .ar-temp-message.visible {
-            opacity: 1;
-            transform: translateX(-50%) translateY(10px);
-        }
-
-        /* Error Overlay */
-        .ar-error-overlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100vw;
-            height: 100vh;
-            background: rgba(0,0,0,0.8);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            z-index: 1003;
-        }
-
-        .error-modal {
-            background: rgba(20, 20, 30, 0.95);
-            border: 1px solid rgba(255,255,255,0.2);
-            border-radius: 20px;
-            padding: 40px;
-            text-align: center;
-            color: white;
-            max-width: 400px;
-            backdrop-filter: blur(15px);
-        }
-
-        .error-icon {
-            font-size: 3rem;
-            margin-bottom: 20px;
-        }
-
-        .error-title {
-            font-size: 1.5rem;
-            margin: 0 0 15px 0;
-            color: #f59e0b;
-        }
-
-        .error-message {
-            font-size: 1rem;
-            line-height: 1.5;
-            margin: 0 0 25px 0;
-            opacity: 0.9;
-        }
-
-        .error-action-btn {
-            background: linear-gradient(135deg, #14b8a6, #0891b2);
-            border: none;
-            color: white;
-            padding: 12px 30px;
-            border-radius: 25px;
-            font-size: 1rem;
-            cursor: pointer;
-            transition: all 0.3s ease;
-        }
-
-        .error-action-btn:hover {
-            background: linear-gradient(135deg, #0891b2, #14b8a6);
-            transform: scale(1.05);
-        }
-
         /* Mobile Responsiveness */
         @media (max-width: 768px) {
             .ar-header {
                 height: 60px;
                 padding: 0 15px;
             }
-
+            
             .ar-title {
                 font-size: 1.2rem;
             }
-
+            
             .ar-subtitle {
                 font-size: 0.8rem;
+            }
+            
+            .ar-controls-panel {
+                bottom: 20px;
+                gap: 10px;
+                padding: 12px 16px;
+            }
+            
+            .control-btn {
+                padding: 8px 12px;
+            }
+            
+            .btn-label {
+                font-size: 0.6rem;
             }
 
             .ar-side-panel {
                 width: calc(100vw - 30px);
                 right: 15px;
                 top: 60px;
-                max-height: calc(100vh - 150px);
             }
 
             .ar-side-panel.hidden {
                 transform: translateX(calc(100vw - 10px));
             }
-
-            .controls-row {
-                gap: 10px;
-            }
-
-            .control-btn {
-                padding: 8px 12px;
-            }
-
-            .btn-label {
-                font-size: 0.6rem;
-            }
-
-            .ar-btn {
-                padding: 10px 12px;
-                min-width: 44px;
-                height: 44px;
-            }
-
-            .error-modal {
-                margin: 20px;
-                padding: 30px;
-            }
         }
 
         @media (max-width: 480px) {
             .ar-controls-panel {
-                bottom: 20px;
                 left: 15px;
                 right: 15px;
                 transform: none;
-            }
-
-            .controls-row {
+                flex-wrap: wrap;
                 justify-content: space-around;
-            }
-
-            .ar-hotspot-tooltip {
-                max-width: 200px;
-                font-size: 0.8rem;
-            }
-        }
-
-        /* Landscape Mobile */
-        @media (max-height: 500px) and (orientation: landscape) {
-            .ar-header {
-                height: 50px;
-            }
-
-            .ar-title {
-                font-size: 1rem;
-            }
-
-            .ar-side-panel {
-                top: 50px;
-                max-height: calc(100vh - 120px);
-            }
-
-            .ar-controls-panel {
-                bottom: 15px;
-            }
-        }
-
-        /* High DPI Displays */
-        @media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
-            .ar-interface {
-                -webkit-font-smoothing: antialiased;
-                -moz-osx-font-smoothing: grayscale;
-            }
-        }
-
-        /* Animation Classes */
-        .slide-in-right {
-            animation: slideInRight 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        .slide-out-right {
-            animation: slideOutRight 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        .fade-in {
-            animation: fadeIn 0.3s ease;
-        }
-
-        .fade-out {
-            animation: fadeOut 0.3s ease;
-        }
-
-        @keyframes slideInRight {
-            0% {
-                transform: translateX(100%);
-                opacity: 0;
-            }
-            100% {
-                transform: translateX(0);
-                opacity: 1;
-            }
-        }
-
-        @keyframes slideOutRight {
-            0% {
-                transform: translateX(0);
-                opacity: 1;
-            }
-            100% {
-                transform: translateX(100%);
-                opacity: 0;
-            }
-        }
-
-        @keyframes fadeIn {
-            0% { opacity: 0; }
-            100% { opacity: 1; }
-        }
-
-        @keyframes fadeOut {
-            0% { opacity: 1; }
-            100% { opacity: 0; }
-        }
-
-        /* Accessibility */
-        .ar-btn:focus,
-        .panel-close:focus,
-        .hotspot-close:focus,
-        .error-action-btn:focus {
-            outline: 2px solid #14b8a6;
-            outline-offset: 2px;
-        }
-
-        /* High contrast mode support */
-        @media (prefers-contrast: high) {
-            .ar-btn,
-            .ar-side-panel,
-            .ar-controls-panel {
-                border-width: 2px;
-            }
-        }
-
-        /* Reduced motion support */
-        @media (prefers-reduced-motion: reduce) {
-            * {
-                animation-duration: 0.01ms !important;
-                animation-iteration-count: 1 !important;
-                transition-duration: 0.01ms !important;
             }
         }
     </style>
 </head>
 <body>
-    <!-- Main container -->
     <div id="ar-container">
         <!-- Model Viewer -->
         <model-viewer
-            id="monumentViewer"
-            src="assets/models/taj-mahal/present/model.gltf"
+            id="monument-model"
             camera-controls
+            ar
+            ar-modes="webxr scene-viewer quick-look"
+            ar-scale="auto"
             auto-rotate="false"
-            exposure="1"
             shadow-intensity="1"
             environment-image="neutral">
         </model-viewer>
 
-        <!-- Controls container -->
-        <div id="controls">
-            <button id="resetView" class="control-btn">Reset View</button>
-        </div>
-    </div>
+        <!-- AI Insights Hotspot (modular, Red Fort only) -->
+        <script src="ai-insights.js"></script>
 
-        <!-- AR Side Panel -->
-        <aside class="ar-side-panel visible" id="arInfoPanel" role="complementary">
+        <!-- Header -->
+        <div class="ar-header">
+            <div class="ar-title-container">
+                <h1 class="ar-title" id="monumentTitle">MONUMENT</h1>
+                <p class="ar-subtitle">Interactive 3D Experience</p>
+            </div>
+            <button class="ar-btn" onclick="window.close()">✕</button>
+        </div>
+
+        <!-- Side Panel -->
+        <aside class="ar-side-panel visible" id="arInfoPanel">
             <div class="panel-header">
                 <h2>Monument Details</h2>
-                <button class="panel-close" id="panelCloseBtn" aria-label="Close info panel">×</button>
+                <button class="panel-close" id="panelCloseBtn">×</button>
             </div>
             
             <div class="panel-content" id="panelContent">
                 <div class="info-section">
                     <h3>How to Explore</h3>
-                    <ul class="instruction-list" role="list">
-                        <li role="listitem"><span class="icon" aria-hidden="true">🖱️</span> Click and drag to rotate</li>
-                        <li role="listitem"><span class="icon" aria-hidden="true">📱</span> Pinch to zoom in/out</li>
-                        <li role="listitem"><span class="icon" aria-hidden="true">💡</span> Tap hotspots to learn more</li>
-                        <li role="listitem"><span class="icon" aria-hidden="true">⌨️</span> Press R to reset view</li>
+                    <ul class="instruction-list">
+                        <li><span class="icon">🖱️</span> Click and drag to rotate</li>
+                        <li><span class="icon">📱</span> Pinch to zoom in/out</li>
+                        <li><span class="icon">💡</span> Tap hotspots to learn more</li>
+                        <li><span class="icon">⌨️</span> Press R to reset view</li>
                     </ul>
-                </div>
-                
-                <div class="hotspot-info" id="hotspotInfo" style="display: none;" role="region" aria-live="polite">
-                    <!-- Hotspot details will be dynamically inserted here -->
                 </div>
             </div>
         </aside>
 
-        <!-- AR Controls Panel -->
-        <nav class="ar-controls-panel" id="arControlsPanel" role="navigation" aria-label="AR controls">
-            <div class="controls-row">
-                <button class="ar-btn control-btn" id="resetViewBtn" title="Reset camera view" aria-label="Reset view">
-                    <span class="ar-icon" aria-hidden="true">🔄</span>
-                    <span class="btn-label">Reset</span>
-                </button>
-                
-                <button class="ar-btn control-btn" id="wireframeBtn" title="Toggle wireframe mode" aria-label="Toggle wireframe">
-                    <span class="ar-icon" aria-hidden="true">📐</span>
-                    <span class="btn-label">Wireframe</span>
-                </button>
-                
-                <button class="ar-btn control-btn" id="screenshotBtn" title="Take screenshot" aria-label="Take screenshot">
-                    <span class="ar-icon" aria-hidden="true">📸</span>
-                    <span class="btn-label">Screenshot</span>
-                </button>
-                
-                <button class="ar-btn control-btn" id="infoToggleBtn" title="Toggle information panel" aria-label="Toggle info">
-                    <span class="ar-icon" aria-hidden="true">ℹ️</span>
-                    <span class="btn-label">Info</span>
-                </button>
-            </div>
-        </nav>
-
-        <!-- Hotspot Tooltip -->
-        <div class="ar-hotspot-tooltip" id="arHotspotTooltip" style="display: none;" role="tooltip">
-            <div class="tooltip-content">
-                <h4 class="tooltip-title"></h4>
-                <p class="tooltip-description"></p>
-            </div>
-            <div class="tooltip-arrow"></div>
+        <!-- Controls Panel -->
+        <div class="ar-controls-panel">
+            <button class="ar-btn control-btn" id="zoomBtn">
+                <span class="ar-icon">🔍</span>
+                <span class="btn-label">Zoom</span>
+            </button>
+            <button class="ar-btn control-btn" id="resetBtn">
+                <span class="ar-icon">🔄</span>
+                <span class="btn-label">Reset</span>
+            </button>
+            <button class="ar-btn control-btn" id="pastBtn">
+                <span class="ar-icon">⏮️</span>
+                <span class="btn-label">Taj Past</span>
+            </button>
+            <button class="ar-btn control-btn" id="presentBtn">
+                <span class="ar-icon">⏭️</span>
+                <span class="btn-label">Taj Present</span>
+            </button>
+            <button class="ar-btn control-btn" id="rotateBtn">
+                <span class="ar-icon">↻</span>
+                <span class="btn-label">Rotate</span>
+            </button>
+            <button class="ar-btn control-btn" id="infoBtn">
+                <span class="ar-icon">🧙‍♂️</span>
+                <span class="btn-label">Sahapati</span>
+            </button>
         </div>
 
         <!-- Progress Indicator -->
-        <div class="ar-progress-indicator" id="arProgressIndicator" style="display: none;" role="status" aria-live="polite">
+        <div class="ar-progress-indicator" id="loadingIndicator">
             <div class="progress-circle">
                 <div class="progress-fill"></div>
             </div>
-            <div class="progress-text">Loading...</div>
+            <p class="progress-text">Loading 3D Model...</p>
         </div>
-
     </div>
 
-    <!-- Template Scripts -->
     <script>
-        // AR Overlay Template functionality
-        // This file serves as a template and reference for the AR interface
+        // Get the monument ID from URL parameters
+        const urlParams = new URLSearchParams(window.location.search);
+        const monumentId = urlParams.get('monument') || 'taj-mahal';
         
-        // Event handlers for template demonstration
-        document.addEventListener('DOMContentLoaded', function() {
-            console.log('AR Overlay template loaded');
+        // Initialize the model viewer when the page loads
+        // Replace your existing DOMContentLoaded event listener with this:
+            document.addEventListener('DOMContentLoaded', async () => {
+                const modelViewer = document.querySelector('#monument-model');
+                const loadingIndicator = document.getElementById('loadingIndicator');
+                
+                if (!modelViewer) return;
+
+                // Update title and button labels
+                updateMonumentTitle(monumentId);
+                updateButtonLabels(monumentId);
+
+                // Set the model path based on the monument ID
+                const modelPath = `assets/models/${monumentId}/present/model.gltf`;
+                modelViewer.src = modelPath;
+                
+                // Handle model loading states
+                modelViewer.addEventListener('load', () => {
+                    if (loadingIndicator) {
+                        loadingIndicator.style.display = 'none';
+                    }
+                    console.log(`${monumentId} model loaded successfully`);
+                });
+
+                modelViewer.addEventListener('error', (event) => {
+                    console.error('Error loading model:', event.detail);
+                    if (loadingIndicator) {
+                        loadingIndicator.innerHTML = `
+                            <div class="progress-text">
+                                Error loading ${monumentId} model<br>
+                                Please check if the model file exists
+                            </div>
+                        `;
+                    }
+                });
+                
+                // Setup button functionality
+                setupButtonHandlers(modelViewer, monumentId);
+            });
+        // Add these two functions before setupButtonHandlers
+            function updateMonumentTitle(monumentId) {
+                const monumentTitle = document.getElementById('monumentTitle');
+                if (monumentTitle) {
+                    const titles = {
+                        'taj-mahal': 'TAJ MAHAL',
+                        'red-fort': 'RED FORT',
+                        'qutub-minar': 'QUTUB MINAR',
+                        'hampi': 'HAMPI RUINS'
+                    };
+                    monumentTitle.textContent = titles[monumentId] || monumentId.replace('-', ' ').toUpperCase();
+                }
+            }
+
+            function updateButtonLabels(monumentId) {
+                const pastBtn = document.getElementById('pastBtn');
+                const presentBtn = document.getElementById('presentBtn');
+                
+                if (monumentId === 'red-fort') {
+                    if (pastBtn) pastBtn.innerHTML = '<span class="ar-icon">⏮️</span><span class="btn-label">Fort Past</span>';
+                    if (presentBtn) presentBtn.innerHTML = '<span class="ar-icon">⏭️</span><span class="btn-label">Fort Present</span>';
+                } else {
+                    if (pastBtn) pastBtn.innerHTML = '<span class="ar-icon">⏮️</span><span class="btn-label">Taj Past</span>';
+                    if (presentBtn) presentBtn.innerHTML = '<span class="ar-icon">⏭️</span><span class="btn-label">Taj Present</span>';
+                }
+            }
+
+        function setupButtonHandlers(modelViewer, monumentId) {
+            // Zoom button
+            const zoomBtn = document.getElementById('zoomBtn');
+            if (zoomBtn) {
+                zoomBtn.addEventListener('click', () => {
+                    try {
+                        const currentOrbit = modelViewer.getCameraOrbit();
+                        const currentRadius = parseFloat(currentOrbit.radius);
+                        const newRadius = currentRadius > 1.5 ? '1m' : '3m';
+                        modelViewer.cameraOrbit = `${currentOrbit.theta} ${currentOrbit.phi} ${newRadius}`;
+                        showMessage('Zoom ' + (currentRadius > 1.5 ? 'In' : 'Out'));
+                    } catch (e) {
+                        // Fallback zoom method
+                        const currentFOV = modelViewer.fieldOfView || '45deg';
+                        const fovValue = parseFloat(currentFOV);
+                        const newFOV = fovValue > 30 ? '20deg' : '60deg';
+                        modelViewer.fieldOfView = newFOV;
+                        showMessage('Zoom adjusted');
+                    }
+                });
+            }
             
-            // These handlers would normally be managed by ar-ui.js
-            setupTemplateHandlers();
-        });
-
-        function setupTemplateHandlers() {
-            // Close button
-            const closeBtn = document.getElementById('arCloseBtn');
-            if (closeBtn) {
-                closeBtn.addEventListener('click', () => {
-                    console.log('AR Close clicked');
+            
+            // Reset button
+            const resetBtn = document.getElementById('resetBtn');
+            if (resetBtn) {
+                resetBtn.addEventListener('click', () => {
+                    modelViewer.cameraOrbit = '0deg 75deg 2m';
+                    modelViewer.fieldOfView = '45deg';
+                    if (modelViewer.resetTurntable) {
+                        modelViewer.resetTurntable();
+                    }
+                    showMessage('View Reset');
+                });
+            }
+            
+            // Past button
+            const pastBtn = document.getElementById('pastBtn');
+            if (pastBtn) {
+                pastBtn.addEventListener('click', () => {
+                    const pastPath = `assets/models/${monumentId}/past/model.gltf`;
+                    modelViewer.src = pastPath;
+                    showMessage('Loading past view...');
+                });
+            }
+            
+            // Present button
+            const presentBtn = document.getElementById('presentBtn');
+            if (presentBtn) {
+                presentBtn.addEventListener('click', () => {
+                    const presentPath = `assets/models/${monumentId}/present/model.gltf`;
+                    modelViewer.src = presentPath;
+                    showMessage('Loading present view...');
+                });
+            }
+            
+            // Rotate button
+            const rotateBtn = document.getElementById('rotateBtn');
+            if (rotateBtn) {
+                rotateBtn.addEventListener('click', () => {
+                    const isRotating = modelViewer.autoRotate;
+                    modelViewer.autoRotate = !isRotating;
+                    showMessage(modelViewer.autoRotate ? 'Auto-rotate On' : 'Auto-rotate Off');
+                });
+            }
+            
+            // Info/Sahapati button
+            const infoBtn = document.getElementById('infoBtn');
+            if (infoBtn) {
+                infoBtn.addEventListener('click', () => {
+                    openSahapati();
                 });
             }
 
-            // Info toggle
-            const infoToggle = document.getElementById('infoToggleBtn');
-            if (infoToggle) {
-                infoToggle.addEventListener('click', () => {
-                    toggleInfoPanel();
-                });
-            }
-
-            // Panel close
+            // Panel close button
             const panelClose = document.getElementById('panelCloseBtn');
             if (panelClose) {
                 panelClose.addEventListener('click', () => {
@@ -1074,15 +566,319 @@
                 });
             }
         }
+        function updateButtonLabels(monumentId) {
+    const pastBtn = document.getElementById('pastBtn');
+    const presentBtn = document.getElementById('presentBtn');
+    
+    if (monumentId === 'red-fort') {
+        if (pastBtn) pastBtn.innerHTML = '<span class="ar-icon">⏮️</span><span class="btn-label">Fort Past</span>';
+        if (presentBtn) presentBtn.innerHTML = '<span class="ar-icon">⏭️</span><span class="btn-label">Fort Present</span>';
+    } else {
+        if (pastBtn) pastBtn.innerHTML = '<span class="ar-icon">⏮️</span><span class="btn-label">Taj Past</span>';
+        if (presentBtn) presentBtn.innerHTML = '<span class="ar-icon">⏭️</span><span class="btn-label">Taj Present</span>';
+    }
+}
 
-        function toggleInfoPanel() {
-            const panel = document.getElementById('arInfoPanel');
-            if (panel) {
-                panel.classList.toggle('hidden');
-                panel.classList.toggle('visible');
-            }
+        // Helper function to show messages
+        function showMessage(text) {
+            const msg = document.createElement('div');
+            msg.style.cssText = `
+                position: fixed; top: 100px; left: 50%; transform: translateX(-50%);
+                background: rgba(0,0,0,0.9); color: white; padding: 12px 24px;
+                border-radius: 25px; z-index: 9999; font-size: 14px;
+                border: 1px solid rgba(255,255,255,0.2);
+                transition: opacity 0.3s ease;
+            `;
+            msg.textContent = text;
+            document.body.appendChild(msg);
+            
+            setTimeout(() => {
+                msg.style.opacity = '0';
+                setTimeout(() => {
+                    if (msg.parentNode) {
+                        msg.parentNode.removeChild(msg);
+                    }
+                }, 300);
+            }, 2000);
         }
 
+        // Function to open Sahapati assistant
+        // Function to open Sahapati assistant
+function openSahapati() {
+    // Remove existing modal if any
+    const existing = document.getElementById('sahapatiModal');
+    if (existing) existing.remove();
+    
+    // Create Sahapati modal
+    const modal = document.createElement('div');
+    modal.id = 'sahapatiModal';
+    modal.style.cssText = `
+        position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+        background: rgba(0,0,0,0.8); z-index: 10000;
+        display: flex; align-items: center; justify-content: center;
+    `;
+    
+    modal.innerHTML = `
+        <div style="
+            background: white; border-radius: 20px; width: 90%; max-width: 500px;
+            height: 70vh; display: flex; flex-direction: column; box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        ">
+            <div style="
+                background: linear-gradient(135deg, #14b8a6, #0891b2);
+                color: white; padding: 20px; border-radius: 20px 20px 0 0;
+                display: flex; justify-content: space-between; align-items: center;
+            ">
+                <h3 style="margin: 0;">🧙‍♂️ Sahapati - Cultural Guide</h3>
+                <button onclick="closeSahapati()" style="
+                    background: rgba(255,255,255,0.2); border: none; color: white; 
+                    font-size: 20px; cursor: pointer; width: 30px; height: 30px;
+                    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+                ">×</button>
+            </div>
+            <div id="chatArea" style="flex: 1; padding: 20px; overflow-y: auto;">
+                <div style="
+                    background: #f0f0f0; padding: 15px; border-radius: 15px; margin-bottom: 15px;
+                    border-left: 4px solid #14b8a6;
+                ">
+                    Namaste! I'm Sahapati, your AI cultural guide. Ask me anything about the Monument - its history, architecture, love story, or fascinating facts!
+                </div>
+            </div>
+            <div style="padding: 20px; border-top: 1px solid #eee;">
+                <div style="display: flex; gap: 10px;">
+                    <input type="text" id="sahapatiInput" placeholder="Ask about the Monument..." 
+                    onkeypress="if(event.key==='Enter') sendToSahapati()" style="
+                        flex: 1; padding: 12px; border: 1px solid #ddd; border-radius: 25px;
+                        outline: none; font-size: 14px;
+                    ">
+                    <button onclick="sendToSahapati()" style="
+                        background: #14b8a6; color: white; border: none; padding: 12px 20px;
+                        border-radius: 25px; cursor: pointer; font-weight: bold;
+                    ">Send</button>
+                </div>
+            </div>
+        </div>
+    `;
+    
+    document.body.appendChild(modal);
+    
+    // Focus on input
+    setTimeout(() => {
+        const input = document.getElementById('sahapatiInput');
+        if (input) input.focus();
+    }, 100);
+}
+
+// Function to close Sahapati
+function closeSahapati() {
+    const modal = document.getElementById('sahapatiModal');
+    if (modal) modal.remove();
+}
+
+// Function to get Taj Mahal response based on user question
+// Function to get monument response based on user question and monument type
+function getMonumentResponse(message, monumentId) {
+    const lowerMessage = message.toLowerCase();
+    
+    if (monumentId === 'taj-mahal') {
+        return getTajMahalResponse(message);
+    } else if (monumentId === 'red-fort') {
+        return getRedFortResponse(message);
+    }
+    
+    return "I can provide information about this monument. What would you like to know?";
+}
+
+// Taj Mahal specific responses
+function getTajMahalResponse(message) {
+    const lowerMessage = message.toLowerCase();
+    
+    // History related questions
+    if (lowerMessage.includes('history') || lowerMessage.includes('built') || lowerMessage.includes('when') || lowerMessage.includes('shah jahan')) {
+        return "The Taj Mahal was built by Mughal Emperor Shah Jahan between 1632-1654 in memory of his beloved wife Mumtaz Mahal, who died in 1631 during childbirth. Construction took 22 years with 20,000 workers and 1,000 elephants to transport materials!";
+    }
+    
+    // Love story questions
+    if (lowerMessage.includes('love') || lowerMessage.includes('mumtaz') || lowerMessage.includes('story') || lowerMessage.includes('wife')) {
+        return "Shah Jahan and Mumtaz Mahal had a legendary love story. They were married for 19 years and had 14 children together. When Mumtaz died during childbirth, the heartbroken emperor promised to build the most beautiful tomb ever seen. He called her his 'Crown of the Palace' (Mumtaz Mahal).";
+    }
+    
+    // Architecture questions
+    if (lowerMessage.includes('architecture') || lowerMessage.includes('dome') || lowerMessage.includes('design') || lowerMessage.includes('marble')) {
+        return "The Taj Mahal is a masterpiece of Indo-Islamic architecture! The central dome rises 115 feet high, surrounded by four smaller domes. It's built with white marble from Rajasthan, inlaid with precious stones like jasper, jade, crystal, and turquoise in intricate floral patterns called Pietra Dura.";
+    }
+    
+    // Color changing questions
+    if (lowerMessage.includes('color') || lowerMessage.includes('change') || lowerMessage.includes('pink') || lowerMessage.includes('golden')) {
+        return "One of the most magical aspects of the Taj Mahal is how it changes colors throughout the day! It appears pinkish at dawn, milky white during the day, and golden under moonlight. This happens because the translucent white marble reflects the ambient light around it.";
+    }
+    
+    // Construction questions
+    if (lowerMessage.includes('construction') || lowerMessage.includes('workers') || lowerMessage.includes('time') || lowerMessage.includes('years')) {
+        return "The construction of Taj Mahal is truly remarkable! It took 22 years to complete (1632-1654) with 20,000 skilled workers including masons, stonecutters, inlayers, carvers, painters, and calligraphers. Over 1,000 elephants were used to transport building materials from across India and Central Asia.";
+    }
+    
+    // Cost questions
+    if (lowerMessage.includes('cost') || lowerMessage.includes('expensive') || lowerMessage.includes('money') || lowerMessage.includes('price')) {
+        return "The Taj Mahal cost approximately 32 million rupees in 1653, which would be equivalent to about $1 billion USD today! It was one of the most expensive construction projects of its time, using precious materials and master craftsmen from across the empire.";
+    }
+    
+    // Minarets questions
+    if (lowerMessage.includes('minaret') || lowerMessage.includes('tower')) {
+        return "The Taj Mahal has four beautiful minarets, each 130 feet tall, that frame the tomb. Interestingly, they are slightly tilted outward (away from the tomb) so that if they ever fall due to earthquake or other reasons, they won't damage the main structure!";
+    }
+    
+    // Symmetry questions
+    if (lowerMessage.includes('symmetry') || lowerMessage.includes('perfect') || lowerMessage.includes('balance')) {
+        return "The Taj Mahal represents perfect symmetry in every aspect! Every element from the main structure to the gardens is perfectly symmetrical, representing divine perfection in Mughal philosophy. This mathematical precision creates its breathtaking visual harmony.";
+    }
+    
+    // Visitor questions
+    if (lowerMessage.includes('visitor') || lowerMessage.includes('tourist') || lowerMessage.includes('visit') || lowerMessage.includes('people')) {
+        return "The Taj Mahal attracts 6-8 million visitors annually, making it one of the most visited monuments in the world! It's been a UNESCO World Heritage Site since 1983. The best time to visit is during sunrise or sunset to see the marble's color changes.";
+    }
+    
+    // Garden questions
+    if (lowerMessage.includes('garden') || lowerMessage.includes('charbagh') || lowerMessage.includes('fountain')) {
+        return "The Taj Mahal is surrounded by beautiful Charbagh (four-part) gardens representing paradise in Islamic culture. The gardens feature fountains, cypress trees, and a long reflecting pool that creates a mirror image of the monument, adding to its ethereal beauty.";
+    }
+    
+    // Calligraphy questions
+    if (lowerMessage.includes('calligraphy') || lowerMessage.includes('writing') || lowerMessage.includes('inscription') || lowerMessage.includes('quran')) {
+        return "The Taj Mahal features beautiful Arabic calligraphy with Quranic verses inscribed in elegant Thuluth script. The calligraphy appears uniform from ground level, but the letters actually get larger higher up - a brilliant optical technique to maintain visual consistency!";
+    }
+    
+    // Facts questions
+    if (lowerMessage.includes('fact') || lowerMessage.includes('interesting') || lowerMessage.includes('amazing') || lowerMessage.includes('secret')) {
+        return "Here's a fascinating fact: The Taj Mahal creates an optical illusion! When you first see it through the main gateway, it appears huge, but as you walk closer, it seems to get smaller, and then appears larger again as you get very close. This was intentionally designed to create a sense of awe and wonder!";
+    }
+    
+    // Materials questions
+    if (lowerMessage.includes('material') || lowerMessage.includes('stone') || lowerMessage.includes('precious')) {
+        return "The Taj Mahal was built using white marble from Makrana, Rajasthan - the same marble used in many famous buildings. It's decorated with precious and semi-precious stones including lapis lazuli from Afghanistan, jade and crystal from China, turquoise from Tibet, and jasper from Punjab!";
+    }
+    
+    // Black Taj questions
+    if (lowerMessage.includes('black taj') || lowerMessage.includes('black') || lowerMessage.includes('second')) {
+        return "The legend of Shah Jahan planning a Black Taj Mahal across the river for himself is actually a myth! Historical evidence doesn't support this popular story. The emperor was imprisoned by his son Aurangzeb before he could complete any such project.";
+    }
+    
+    // UNESCO questions
+    if (lowerMessage.includes('unesco') || lowerMessage.includes('world heritage')) {
+        return "The Taj Mahal was designated as a UNESCO World Heritage Site in 1983, recognized as 'a masterpiece of human creative genius' and 'the jewel of Muslim art in India.' It represents the finest architectural and artistic achievement of Mughal civilization.";
+    }
+    
+    // General or greeting
+    if (lowerMessage.includes('hello') || lowerMessage.includes('hi') || lowerMessage.includes('what') || lowerMessage.includes('tell me')) {
+        return "The Taj Mahal is truly the crown jewel of Indian architecture! This magnificent white marble mausoleum stands as an eternal symbol of love, built by Emperor Shah Jahan for his beloved wife Mumtaz Mahal. What specific aspect would you like to know more about - its love story, architecture, construction, or fascinating facts?";
+    }
+    
+    // Default response
+    return `That's a great question about "${message}"! The Taj Mahal holds countless fascinating details. This architectural masterpiece represents the pinnacle of Mughal art and craftsmanship, combining elements from Islamic, Persian, Ottoman Turkish, and Indian architectural styles. Every detail from the main dome to the smallest floral motif tells a story of incredible skill and devotion. Would you like to know more about any specific aspect?`;
+}
+
+// Red Fort specific responses
+function getRedFortResponse(message) {
+    const lowerMessage = message.toLowerCase();
+    
+    // History related questions
+    if (lowerMessage.includes('history') || lowerMessage.includes('built') || lowerMessage.includes('when') || lowerMessage.includes('shah jahan')) {
+        return "The Red Fort was built by Mughal Emperor Shah Jahan between 1638-1648 as the main residence of Mughal emperors. It served as the seat of Mughal power for nearly 200 years until 1857. The fort represents the pinnacle of Mughal creativity and Indo-Islamic architecture.";
+    }
+    
+    // Architecture questions
+    if (lowerMessage.includes('architecture') || lowerMessage.includes('design') || lowerMessage.includes('walls') || lowerMessage.includes('red')) {
+        return "The Red Fort showcases magnificent Indo-Islamic architecture with massive red sandstone walls spanning 2.41 km. Key structures include Diwan-i-Am (Hall of Public Audiences), Diwan-i-Khas (Hall of Private Audiences), and Rang Mahal (Palace of Colors) with intricate marble work and precious stone inlay.";
+    }
+    
+    // Independence questions
+    if (lowerMessage.includes('independence') || lowerMessage.includes('flag') || lowerMessage.includes('nehru') || lowerMessage.includes('1947')) {
+        return "The Red Fort became a symbol of India's independence when Prime Minister Nehru hoisted the tricolor and delivered the first Independence Day speech from its ramparts on August 15, 1947. Every year since then, India's Prime Ministers have continued this tradition.";
+    }
+    
+    // Construction questions
+    if (lowerMessage.includes('construction') || lowerMessage.includes('cost') || lowerMessage.includes('workers')) {
+        return "The Red Fort took 10 years to complete (1638-1648) and cost approximately 1 crore rupees - equivalent to billions today. It covers 254 acres with walls reaching up to 33 meters high. The construction employed thousands of skilled craftsmen and used red sandstone from Rajasthan.";
+    }
+    
+    // Diwan questions
+    if (lowerMessage.includes('diwan') || lowerMessage.includes('hall') || lowerMessage.includes('throne')) {
+        return "The Red Fort has two main audience halls: Diwan-i-Am where the emperor met common people, featuring the famous Peacock Throne platform, and Diwan-i-Khas for private meetings with nobles, decorated with precious stones and featuring the inscription 'If there is paradise on earth, it is here!'";
+    }
+    
+    // Treasures questions
+    if (lowerMessage.includes('treasure') || lowerMessage.includes('peacock') || lowerMessage.includes('kohinoor') || lowerMessage.includes('nadir shah')) {
+        return "The Red Fort once housed incredible treasures including the legendary Peacock Throne and the Kohinoor diamond. In 1739, Persian invader Nadir Shah looted these priceless treasures, including the throne worth over $1 billion in today's money.";
+    }
+    
+    // Last emperor questions
+    if (lowerMessage.includes('last emperor') || lowerMessage.includes('bahadur shah') || lowerMessage.includes('zafar') || lowerMessage.includes('1857')) {
+        return "Bahadur Shah Zafar II was the last Mughal emperor to reside in the Red Fort. He was captured by British forces during the Indian Rebellion of 1857 and exiled to Burma, marking the end of the Mughal Empire.";
+    }
+    
+    // Default for Red Fort
+    return "The Red Fort, or Lal Qila, stands as a magnificent symbol of Mughal power and Indian independence. This UNESCO World Heritage site showcases incredible Indo-Islamic architecture and houses centuries of fascinating history. What specific aspect interests you most?";
+}
+
+
+// Function to handle Sahapati chat
+function sendToSahapati() {
+    const input = document.getElementById('sahapatiInput');
+    const chatArea = document.getElementById('chatArea');
+    const message = input.value.trim();
+    
+    if (message) {
+        // Add user message
+        chatArea.innerHTML += `
+            <div style="text-align: right; margin-bottom: 15px;">
+                <div style="
+                    background: #14b8a6; color: white; padding: 12px; border-radius: 15px; 
+                    display: inline-block; max-width: 70%; font-size: 14px;
+                ">
+                    ${message}
+                </div>
+            </div>
+        `;
+        
+        // Show typing indicator
+        const typingId = 'typing-' + Date.now();
+        chatArea.innerHTML += `
+            <div id="${typingId}" style="margin-bottom: 15px;">
+                <div style="
+                    background: #f0f0f0; padding: 12px; border-radius: 15px; 
+                    display: inline-block; font-style: italic; color: #666;
+                ">
+                    🧙‍♂️ Sahapati is thinking...
+                </div>
+            </div>
+        `;
+        
+        // Add AI response
+        setTimeout(() => {
+            const typingElement = document.getElementById(typingId);
+            if (typingElement) typingElement.remove();
+            
+            const response = getMonumentResponse(message, monumentId);
+            
+            chatArea.innerHTML += `
+                <div style="margin-bottom: 15px;">
+                    <div style="
+                        background: #f0f0f0; padding: 12px; border-radius: 15px; 
+                        display: inline-block; max-width: 80%; font-size: 14px; line-height: 1.4;
+                        border-left: 4px solid #14b8a6;
+                    ">
+                        ${response}
+                    </div>
+                </div>
+            `;
+            chatArea.scrollTop = chatArea.scrollHeight;
+        }, 1500);
+        
+        input.value = '';
+        chatArea.scrollTop = chatArea.scrollHeight;
+    }
+}
+
+        // Panel toggle functions
         function hideInfoPanel() {
             const panel = document.getElementById('arInfoPanel');
             if (panel) {
@@ -1099,58 +895,13 @@
             }
         }
 
-        // Template utility functions
-        function updateMonumentTitle(title) {
-            const titleElement = document.getElementById('arTitle');
-            if (titleElement) {
-                titleElement.textContent = title.toUpperCase();
+        // Keyboard shortcuts
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'r' || e.key === 'R') {
+                const resetBtn = document.getElementById('resetBtn');
+                if (resetBtn) resetBtn.click();
             }
-        }
-
-        function showHotspotInfo(config) {
-            const hotspotInfo = document.getElementById('hotspotInfo');
-            if (hotspotInfo) {
-                hotspotInfo.innerHTML = `
-                    <div class="hotspot-header">
-                        <h3>${config.title}</h3>
-                        <button class="hotspot-close" onclick="clearHotspotInfo()">×</button>
-                    </div>
-                    <div class="hotspot-details">
-                        <p class="hotspot-description">${config.description}</p>
-                        ${config.funFact ? `
-                            <div class="fun-fact-box">
-                                <div class="fun-fact-icon">💡</div>
-                                <div class="fun-fact-content">
-                                    <strong>Fun Fact:</strong>
-                                    <p>${config.funFact}</p>
-                                </div>
-                            </div>
-                        ` : ''}
-                    </div>
-                `;
-                hotspotInfo.style.display = 'block';
-                showInfoPanel();
-            }
-        }
-
-        function clearHotspotInfo() {
-            const hotspotInfo = document.getElementById('hotspotInfo');
-            if (hotspotInfo) {
-                hotspotInfo.style.display = 'none';
-            }
-        }
-
-        // Export template functions for external use
-        if (typeof window !== 'undefined') {
-            window.AROverlayTemplate = {
-                toggleInfoPanel,
-                showInfoPanel,
-                hideInfoPanel,
-                updateMonumentTitle,
-                showHotspotInfo,
-                clearHotspotInfo
-            };
-        }
+        });
     </script>
 </body>
 </html>

@@ -6,9 +6,7 @@
     <title>Qutub Minar - DRISHTI Cultural Navigator</title>
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="monument-detail.css">
-    <link rel="stylesheet" href="ar-styles.css">
-    <!-- model-viewer Web Component -->
-    <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.0.0/model-viewer.min.js"></script>
+    <script src="monument-detail.js"></script>
 </head>
 <body>
     <!-- Navigation Header -->
@@ -33,9 +31,9 @@
                 <div class="container">
                     <div class="hero-content">
                         <h1 class="monument-name">Qutub Minar</h1>
-                        <p class="monument-subtitle">Victory Tower of Delhi</p>
+                        <p class="monument-subtitle">Tower of Victory</p>
                         <div class="monument-meta">
-                            <span class="meta-item">📍 Delhi</span>
+                            <span class="meta-item">📍 Delhi, India</span>
                             <span class="meta-item">🏛️ Indo-Islamic Architecture</span>
                             <span class="meta-item">🌍 UNESCO World Heritage</span>
                         </div>
@@ -55,24 +53,24 @@
         <div class="container">
             <div class="stats-grid">
                 <div class="stat-card">
-                    <div class="stat-icon">📅</div>
-                    <div class="stat-number">1192-1220</div>
-                    <div class="stat-label">Construction Period</div>
-                </div>
-                <div class="stat-card">
                     <div class="stat-icon">📏</div>
-                    <div class="stat-number">73m</div>
-                    <div class="stat-label">Tower Height</div>
+                    <div class="stat-number">72.5 m</div>
+                    <div class="stat-label">Total Height</div>
                 </div>
                 <div class="stat-card">
-                    <div class="stat-icon">🔄</div>
-                    <div class="stat-number">379</div>
-                    <div class="stat-label">Spiral Steps</div>
+                    <div class="stat-icon">🧱</div>
+                    <div class="stat-number">5 Stories</div>
+                    <div class="stat-label">Tower Levels</div>
                 </div>
                 <div class="stat-card">
-                    <div class="stat-icon">✨</div>
-                    <div class="stat-number">5</div>
-                    <div class="stat-label">Distinct Storeys</div>
+                    <div class="stat-icon">📐</div>
+                    <div class="stat-number">14.3 m</div>
+                    <div class="stat-label">Base Diameter</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">📅</div>
+                    <div class="stat-number">1193 AD</div>
+                    <div class="stat-label">Construction Started</div>
                 </div>
             </div>
         </div>
@@ -82,14 +80,217 @@
     <section class="monument-content">
         <div class="container">
             <div class="content-grid">
-                <!-- Content sections will be added here -->
+                <!-- Story Section -->
+                <div class="content-section">
+                    <h2 class="section-title">
+                        <span class="title-icon">📚</span>
+                        The Victory Tower
+                    </h2>
+                    <div class="story-content">
+                        <p class="story-paragraph">
+                            The Qutub Minar stands as a symbol of the establishment of Muslim rule in Delhi. Built by Qutb-ud-Din Aibak in 1193, it was intended to celebrate the victory of Islamic forces and serve as a minaret for the adjacent Quwwat-ul-Islam mosque.
+                        </p>
+                        <p class="story-paragraph">
+                            This magnificent tower is the world's tallest brick minaret and represents the beginning of Indo-Islamic architecture in India, blending Islamic design with local artistic traditions.
+                        </p>
+                        <div class="highlight-box">
+                            <h4>💎 Did You Know?</h4>
+                            <p>The tower was built using materials from 27 destroyed Hindu and Jain temples, with some original carvings still visible today!</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Architecture Section -->
+                <div class="content-section">
+                    <h2 class="section-title">
+                        <span class="title-icon">🏗️</span>
+                        Architectural Wonder
+                    </h2>
+                    <div class="architecture-grid">
+                        <div class="arch-feature">
+                            <h4>🌀 Tapering Design</h4>
+                            <p>The tower tapers from 14.3m at base to 2.7m at top, creating perfect visual proportions from ground level.</p>
+                        </div>
+                        <div class="arch-feature">
+                            <h4>📜 Calligraphy</h4>
+                            <p>Beautiful Quranic verses and Arabic calligraphy adorn the exterior, showcasing Islamic artistic traditions.</p>
+                        </div>
+                        <div class="arch-feature">
+                            <h4>🔺 Balconies</h4>
+                            <p>Three ornate balconies with stalactite corbelling mark different construction periods and architectural styles.</p>
+                        </div>
+                        <div class="arch-feature">
+                            <h4>🧱 Red Sandstone</h4>
+                            <p>Built primarily from red sandstone with marble inlay work, creating striking visual contrast and durability.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Historical Timeline -->
+                <div class="content-section">
+                    <h2 class="section-title">
+                        <span class="title-icon">⏰</span>
+                        Historical Timeline
+                    </h2>
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <div class="timeline-date">1193</div>
+                            <div class="timeline-content">
+                                <h4>Foundation</h4>
+                                <p>Qutb-ud-Din Aibak begins construction after defeating the last Hindu ruler of Delhi, Prithviraj Chauhan.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-date">1210</div>
+                            <div class="timeline-content">
+                                <h4>First Phase Complete</h4>
+                                <p>The first story is completed by Aibak before his death. His successor Iltutmish continues the work.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-date">1236</div>
+                            <div class="timeline-content">
+                                <h4>Iltutmish Expansion</h4>
+                                <p>Iltutmish adds three more stories, bringing the tower to its impressive height of 72.5 meters.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-date">1369</div>
+                            <div class="timeline-content">
+                                <h4>Lightning Damage</h4>
+                                <p>Lightning strikes damage the top floors. Firoz Shah Tughlaq repairs and adds a fifth story.</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-date">1993</div>
+                            <div class="timeline-content">
+                                <h4>UNESCO Status</h4>
+                                <p>Qutub Minar and its monuments are declared a UNESCO World Heritage Site for their historical significance.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Fun Facts -->
+                <div class="content-section">
+                    <h2 class="section-title">
+                        <span class="title-icon">🎯</span>
+                        Amazing Facts
+                    </h2>
+                    <div class="facts-grid">
+                        <div class="fact-card">
+                            <div class="fact-icon">🏆</div>
+                            <h4>World Record</h4>
+                            <p>Tallest brick minaret in the world, standing at 72.5 meters (238 feet) high</p>
+                        </div>
+                        <div class="fact-card">
+                            <div class="fact-icon">🪜</div>
+                            <h4>Spiral Stairs</h4>
+                            <p>Contains 379 steps in a narrow spiral staircase leading to the top (now closed to public)</p>
+                        </div>
+                        <div class="fact-card">
+                            <div class="fact-icon">🔨</div>
+                            <h4>Iron Pillar</h4>
+                            <p>The complex houses a 1600-year-old iron pillar that has never rusted - a metallurgical mystery!</p>
+                        </div>
+                        <div class="fact-card">
+                            <div class="fact-icon">🌊</div>
+                            <h4>Natural Tilt</h4>
+                            <p>The tower has a slight natural tilt of about 25 inches due to earthquakes over centuries</p>
+                        </div>
+                        <div class="fact-card">
+                            <div class="fact-icon">🏛️</div>
+                            <h4>Temple Remains</h4>
+                            <p>Built on the ruins of Lal Kot and incorporates architectural elements from 27 temples</p>
+                        </div>
+                        <div class="fact-card">
+                            <div class="fact-icon">📖</div>
+                            <h4>Arabic Inscriptions</h4>
+                            <p>Features verses from the Quran and historical inscriptions in Arabic and Nagari scripts</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AR Experience Section -->
+    <section class="ar-experience-section">
+        <div class="container">
+            <div class="ar-promo">
+                <div class="ar-promo-content">
+                    <h2>🥽 Experience Qutub Minar in AR</h2>
+                    <p>Climb the virtual tower and explore its mysteries</p>
+                    <div class="ar-features">
+                        <span class="ar-feature">🗼 Tower Ascent</span>
+                        <span class="ar-feature">📜 Inscription Reader</span>
+                        <span class="ar-feature">🏛️ Temple Foundations</span>
+                        <span class="ar-feature">📱 Place in Your Space</span>
+                    </div>
+                    <button class="cta-ar-btn" id="ctaARBtn">Launch AR Experience</button>
+                </div>
+                <div class="ar-promo-visual">
+                    <div class="ar-phone-mockup">
+                        <div class="ar-screen">
+                            <div class="ar-taj-model">🗼</div>
+                            <div class="ar-ui-elements">
+                                <div class="ar-hotspot" style="top: 30%; left: 20%;">ℹ️</div>
+                                <div class="ar-hotspot" style="top: 40%; right: 25%;">📍</div>
+                                <div class="ar-hotspot" style="bottom: 35%; left: 30%;">🔍</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Related Monuments -->
+    <section class="related-monuments">
+        <div class="container">
+            <h2 class="section-title">Explore More Monuments</h2>
+            <div class="related-grid">
+                <a href="red-fort.html" class="related-card">
+                    <img src="assets/images/red-fort.jpeg" alt="Red Fort">
+                    <div class="related-content">
+                        <h4>Red Fort</h4>
+                        <p>Mughal fortress of power</p>
+                    </div>
+                </a>
+                <a href="taj-mahal.html" class="related-card">
+                    <img src="assets/images/taj-mahal.jpg" alt="Taj Mahal">
+                    <div class="related-content">
+                        <h4>Taj Mahal</h4>
+                        <p>Monument to eternal love</p>
+                    </div>
+                </a>
+                <a href="konark.html" class="related-card">
+                    <img src="assets/images/konark.jpg" alt="Konark Sun Temple">
+                    <div class="related-content">
+                        <h4>Konark Sun Temple</h4>
+                        <p>Architectural marvel of Odisha</p>
+                    </div>
+                </a>
             </div>
         </div>
     </section>
 
     <!-- Scripts -->
     <script src="ar-viewer.js"></script>
-    <script src="model-loader.js"></script>
+    <script src="ar-ui.js"></script>
     <script src="monument-detail.js"></script>
+    <script>
+        // Initialize AR Viewer
+        const arViewer = new DrishtiARViewer();
+        
+        // Connect AR launch buttons
+        document.getElementById('launchAR').addEventListener('click', () => {
+            arViewer.launchAR('qutub-minar');
+        });
+        
+        document.getElementById('ctaARBtn').addEventListener('click', () => {
+            arViewer.launchAR('qutub-minar');
+        });
+    </script>
 </body>
 </html>
